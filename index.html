@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Global Success 7 - 1st Semester Revision (Unit 4 &amp; Unit 5)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%);
+      color: #fff;
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-reset {
+      background: #fff;
+      color: #1e3a8a;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-reset:hover {
+      background: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    .progress-wrap {
+      max-width: 1200px;
+      margin: 10px auto 0;
+      background: rgba(255, 255, 255, 0.22);
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #fde047;
+      transition: width 0.3s ease;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 20px auto 0;
+      padding: 0 18px;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 2px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.91rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .tab-badge {
+      background: rgba(15, 23, 42, 0.08);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .search-input {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      min-width: 230px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Question Cards */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.answered-correct {
+      border-color: var(--success-border);
+    }
+
+    .q-card.answered-wrong {
+      border-color: var(--danger-border);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .q-unit {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .q-unit.u5 {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .q-status-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Visual Sign & Notice Box */
+    .sign-card {
+      max-width: 460px;
+      margin: 4px 0 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 3px solid #1e3a8a;
+      background: #eff6ff;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .sign-card.sign-red {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .sign-card.sign-amber {
+      border-color: #d97706;
+      background: #fffbeb;
+    }
+
+    .sign-card.sign-green {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .sign-card.sign-blue {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+    }
+
+    .sign-icon {
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+      letter-spacing: 3px;
+    }
+
+    .sign-title {
+      font-weight: 900;
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .sign-body {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .q-prompt {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .q-prompt u {
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #14532d !important;
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #7f1d1d !important;
+      font-weight: 700;
+    }
+
+    /* Instant Explanation Box */
+    .explanation-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border-left: 5px solid var(--primary);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #1e293b;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .explanation-box.is-correct {
+      background: var(--success-bg);
+      border-left-color: var(--success);
+    }
+
+    .explanation-box.is-wrong {
+      background: #fffbeb;
+      border-left-color: #d97706;
+    }
+
+    .explanation-box code {
+      background: rgba(15, 23, 42, 0.07);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: #1e3a8a;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Reference Table & Grammar Cards */
+    .ref-section {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .ref-section h2 {
+      font-size: 1.15rem;
+      color: #1e3a8a;
+      margin-bottom: 12px;
+    }
+
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .grammar-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .grammar-card h3 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .grammar-card ul {
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .grammar-card li {
+      margin-bottom: 5px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #1e3a8a;
+      color: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .audio-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .audio-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1.5px dashed var(--border);
+      color: var(--muted);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>📘 GLOBAL SUCCESS 7 — 1ST SEMESTER REVISION</h1>
+      <p>Tổng hợp ôn tập Học kỳ 1: Unit 4 (Music &amp; Arts) &amp; Unit 5 (Food &amp; Drink)</p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">✅ Đúng: <span id="score-correct">0</span></div>
+      <div class="stat-pill">❌ Sai: <span id="score-wrong">0</span></div>
+      <div class="stat-pill">📊 Tiến độ: <span id="score-total">0 / 150</span></div>
+      <button class="btn-reset" onclick="resetProgress()">🔄 Làm lại từ đầu</button>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Main Tabs -->
+  <div class="tabs" id="tabs-bar">
+    <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
+      📚 Tất cả câu hỏi <span class="tab-badge" id="badge-all">150</span>
+    </button>
+    <button class="tab-btn" data-tab="phonetics" onclick="switchTab('phonetics')">
+      🔊 Ngữ âm &amp; Trọng âm <span class="tab-badge" id="badge-phonetics">25</span>
+    </button>
+    <button class="tab-btn" data-tab="mcq" onclick="switchTab('mcq')">
+      ✍️ Từ vựng &amp; Ngữ pháp <span class="tab-badge" id="badge-mcq">40</span>
+    </button>
+    <button class="tab-btn" data-tab="communication" onclick="switchTab('communication')">
+      💬 Câu đàm thoại <span class="tab-badge" id="badge-communication">20</span>
+    </button>
+    <button class="tab-btn" data-tab="signs" onclick="switchTab('signs')">
+      🪧 Thông báo &amp; Biển báo <span class="tab-badge" id="badge-signs">20</span>
+    </button>
+    <button class="tab-btn" data-tab="wordform" onclick="switchTab('wordform')">
+      🧩 Cấu tạo từ (Word Forms) <span class="tab-badge" id="badge-wordform">25</span>
+    </button>
+    <button class="tab-btn" data-tab="rewrite" onclick="switchTab('rewrite')">
+      🔁 Viết lại câu đồng nghĩa <span class="tab-badge" id="badge-rewrite">20</span>
+    </button>
+    <button class="tab-btn" data-tab="reference" onclick="switchTab('reference')">
+      📖 Sổ tay Ngữ pháp &amp; Từ vựng
+    </button>
+  </div>
+
+  <!-- Filter & Search Toolbar -->
+  <div class="toolbar" id="filter-toolbar">
+    <div class="filter-group">
+      <span class="filter-label">Chuyên đề:</span>
+      <button class="chip active" data-unit="ALL" onclick="setUnitFilter('ALL')">Tất cả (Unit 4 &amp; 5)</button>
+      <button class="chip" data-unit="Unit 4" onclick="setUnitFilter('Unit 4')">Unit 4: Music &amp; Arts</button>
+      <button class="chip" data-unit="Unit 5" onclick="setUnitFilter('Unit 5')">Unit 5: Food &amp; Drink</button>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Trạng thái:</span>
+      <button class="chip active" data-status="ALL" onclick="setStatusFilter('ALL')">Tất cả</button>
+      <button class="chip" data-status="UNANSWERED" onclick="setStatusFilter('UNANSWERED')">Chưa làm</button>
+      <button class="chip" data-status="WRONG" onclick="setStatusFilter('WRONG')">Câu làm sai</button>
+    </div>
+    <input type="text" class="search-input" id="search-box" placeholder="🔍 Tìm từ khóa câu hỏi..." oninput="renderContent()" />
+  </div>
+
+  <!-- Main Dynamic Content -->
+  <div id="main-view"></div>
+</div>
+
+<script>
+  const QUESTIONS = [{"id": "P01", "unit": "Unit 4", "type": "Pronunciation", "prompt": "Choose the word whose underlined part is pronounced differently from the others.", "options": ["A. mu<u>s</u>ician", "B. deli<u>c</u>ious", "C. spe<u>c</u>ial", "D. televi<u>s</u>ion"], "answer": 3, "explanation": "<b>Đáp án đúng: D. television</b> (Trọng tâm Unit 4: phân biệt /ʃ/ và /ʒ/)<br>• <b>A. musician</b> /mjuˈzɪʃn/ → âm <b>/ʃ/</b><br>• <b>B. delicious</b> /dɪˈlɪʃəs/ → âm <b>/ʃ/</b><br>• <b>C. special</b> /ˈspeʃl/ → âm <b>/ʃ/</b><br>• <b>D. television</b> /ˈtelɪvɪʒn/ → âm <b>/ʒ/</b>."}, {"id": "P02", "unit": "Unit 4", "type": "Pronunciation", "prompt": "Choose the word whose underlined part is pronounced differently from the others.", "options": ["A. lei<u>s</u>ure", "B. plea<u>s</u>ure", "C. <u>s</u>ugar", "D. mea<u>s</u>ure"], "answer": 2, "explanation": "<b>Đáp án đúng: C. sugar</b><br>• <b>A. leisure</b> /ˈleʒə(r)/ → âm <b>/ʒ/</b><br>• <b>B. pleasure</b> /ˈpleʒə(r)/ → âm <b>/ʒ/</b><br>• <b>C. sugar</b> /ˈʃʊɡə(r)/ → âm <b>/ʃ/</b><br>• <b>D. measure</b> /ˈmeʒə(r)/ → âm <b>/ʒ/</b>."}, {"id": "P03", "unit": "Unit 4", "type": "Pronunciation", "prompt": "Choose the word whose underlined part is pronounced differently from the others.", "options": ["A. <u>c</u>omposer", "B. <u>c</u>oncert", "C. <u>c</u>inema", "D. <u>c</u>amera"], "answer": 2, "explanation": "<b>Đáp án đúng: C. cinema</b><br>• <b>A. composer</b> /kəmˈpəʊzə(r)/ → âm <b>/k/</b><br>• <b>B. concert</b> /ˈkɒnsət/ → âm <b>/k/</b><br>• <b>C. cinema</b> /ˈsɪnəmə/ → âm <b>/s/</b><br>• <b>D. camera</b> /ˈkæmərə/ → âm <b>/k/</b>."}, {"id": "P04", "unit": "Unit 4", "type": "Pronunciation", "prompt": "Choose the word whose underlined part is pronounced differently from the others.", "options": ["A. exhibi<u>tion</u>", "B. tradi<u>tion</u>", "C. ques<u>tion</u>", "D. na<u>tion</u>"], "answer": 2, "explanation": "<b>Đáp án đúng: C. question</b><br>• <b>A. exhibition</b> /ˌeksɪˈbɪʃn/ → âm <b>/ʃn/</b><br>• <b>B. tradition</b> /trəˈdɪʃn/ → âm <b>/ʃn/</b><br>• <b>C. question</b> /ˈkwestʃən/ → âm <b>/tʃən/</b><br>• <b>D. nation</b> /ˈneɪʃn/ → âm <b>/ʃn/</b>."}, {"id": "P05", "unit": "Unit 4", "type": "Pronunciation", "prompt": "Choose the word whose underlined part is pronounced differently from the others.", "options": ["A. p<u>u</u>ppet", "B. br<u>u</u>sh", "C. m<u>u</u>sic", "D. dr<u>u</u>m"], "answer": 2, "explanation": "<b>Đáp án đúng: C. music</b><br>• <b>A. puppet</b> /ˈpʌpɪt/ → âm <b>/ʌ/</b><br>• <b>B. brush</b> /brʌʃ/ → âm <b>/ʌ/</b><br>• <b>C. music</b> /ˈmjuːzɪk/ → âm <b>/juː/</b><br>• <b>D. drum</b> /drʌm/ → âm <b>/ʌ/</b>."}, {"id": "P06", "unit": "Unit 4", "type": "Pronunciation", "prompt": "Choose the word whose underlined part is pronounced differently from the others.", "options": ["A. <u>ch</u>orus", "B. <u>ch</u>aracter", "C. ar<u>ch</u>itect", "D. bro<u>ch</u>ure"], "answer": 3, "explanation": "<b>Đáp án đúng: D. brochure</b><br>• <b>A. chorus</b> /ˈkɔːrəs/ → âm <b>/k/</b><br>• <b>B. character</b> /ˈkærəktə(r)/ → âm <b>/k/</b><br>• <b>C. architect</b> /ˈɑːkɪtekt/ → âm <b>/k/</b><br>• <b>D. brochure</b> /ˈbrəʊʃə(r)/ → âm <b>/ʃ/</b>."}, {"id": "P07", "unit": "Unit 5", "type": "Pronunciation", "prompt": "Choose the word whose underlined part is pronounced differently from the others.", "options": ["A. p<u>o</u>t", "B. p<u>o</u>rk", "C. h<u>o</u>t", "D. b<u>o</u>ttle"], "answer": 1, "explanation": "<b>Đáp án đúng: B. pork</b> (Trọng tâm Unit 5: phân biệt /ɒ/ và /ɔː/)<br>• <b>A. pot</b> /pɒt/ → âm <b>/ɒ/</b><br>• <b>B. pork</b> /pɔːk/ → âm <b>/ɔː/</b><br>• <b>C. hot</b> /hɒt/ → âm <b>/ɒ/</b><br>• <b>D. bottle</b> /ˈbɒtl/ → âm <b>/ɒ/</b>."}, {"id": "P08", "unit": "Unit 5", "type": "Pronunciation", "prompt": "Choose the word whose underlined part is pronounced differently from the others.", "options": ["A. s<u>au</u>ce", "B. s<u>a</u>lt", "C. f<u>or</u>k", "D. <u>o</u>melette"], "answer": 3, "explanation": "<b>Đáp án đúng: D. omelette</b><br>• <b>A. sauce</b> /sɔːs/ → âm <b>/ɔː/</b><br>• <b>B. salt</b> /sɔːlt/ → âm <b>/ɔː/</b><br>• <b>C. fork</b> /fɔːk/ → âm <b>/ɔː/</b><br>• <b>D. omelette</b> /ˈɒmlət/ → âm <b>/ɒ/</b>."}, {"id": "P09", "unit": "Unit 5", "type": "Pronunciation", "prompt": "Choose the word whose underlined part is pronounced differently from the others.", "options": ["A. n<u>oo</u>dle", "B. f<u>oo</u>d", "C. c<u>oo</u>k", "D. sp<u>oo</u>n"], "answer": 2, "explanation": "<b>Đáp án đúng: C. cook</b><br>• <b>A. noodle</b> /ˈnuːdl/ → âm <b>/uː/</b><br>• <b>B. food</b> /fuːd/ → âm <b>/uː/</b><br>• <b>C. cook</b> /kʊk/ → âm <b>/ʊ/</b><br>• <b>D. spoon</b> /spuːn/ → âm <b>/uː/</b>."}, {"id": "P10", "unit": "Unit 5", "type": "Pronunciation", "prompt": "Choose the word whose underlined part is pronounced differently from the others.", "options": ["A. fl<u>ou</u>r", "B. p<u>ou</u>r", "C. s<u>ou</u>r", "D. h<u>ou</u>r"], "answer": 1, "explanation": "<b>Đáp án đúng: B. pour</b><br>• <b>A. flour</b> /ˈflaʊə(r)/ → âm <b>/aʊə/</b><br>• <b>B. pour</b> /pɔː(r)/ → âm <b>/ɔː/</b><br>• <b>C. sour</b> /ˈsaʊə(r)/ → âm <b>/aʊə/</b><br>• <b>D. hour</b> /ˈaʊə(r)/ → âm <b>/aʊə/</b>."}, {"id": "P11", "unit": "Unit 5", "type": "Pronunciation", "prompt": "Choose the word whose underlined part is pronounced differently from the others.", "options": ["A. br<u>ea</u>d", "B. m<u>ea</u>t", "C. t<u>ea</u>", "D. p<u>ea</u>nut"], "answer": 0, "explanation": "<b>Đáp án đúng: A. bread</b><br>• <b>A. bread</b> /bred/ → âm <b>/e/</b><br>• <b>B. meat</b> /miːt/ → âm <b>/iː/</b><br>• <b>C. tea</b> /tiː/ → âm <b>/iː/</b><br>• <b>D. peanut</b> /ˈpiːnʌt/ → âm <b>/iː/</b>."}, {"id": "P12", "unit": "Unit 5", "type": "Pronunciation", "prompt": "Choose the word whose underlined part is pronounced differently from the others.", "options": ["A. onion<u>s</u>", "B. carrot<u>s</u>", "C. noodle<u>s</u>", "D. banana<u>s</u>"], "answer": 1, "explanation": "<b>Đáp án đúng: B. carrots</b><br>• <b>A. onions</b> /ˈʌnjənz/ → đuôi <b>/z/</b><br>• <b>B. carrots</b> /ˈkærəts/ → đuôi <b>/s/</b> (tận cùng là âm vô thanh /t/)<br>• <b>C. noodles</b> /ˈnuːdlz/ → đuôi <b>/z/</b><br>• <b>D. bananas</b> /bəˈnɑːnəz/ → đuôi <b>/z/</b>."}, {"id": "S01", "unit": "Unit 4", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. portrait", "B. concert", "C. perform", "D. puppet"], "answer": 2, "explanation": "<b>Đáp án đúng: C. perform</b><br>• <b>A. portrait</b> /ˈpɔːtrət/ → nhấn âm <b>1</b> (danh từ 2 âm tiết)<br>• <b>B. concert</b> /ˈkɒnsət/ → nhấn âm <b>1</b> (danh từ 2 âm tiết)<br>• <b>C. perform</b> /pəˈfɔːm/ → nhấn âm <b>2</b> (động từ 2 âm tiết)<br>• <b>D. puppet</b> /ˈpʌpɪt/ → nhấn âm <b>1</b> (danh từ 2 âm tiết)."}, {"id": "S02", "unit": "Unit 4", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. composer", "B. museum", "C. musician", "D. festival"], "answer": 3, "explanation": "<b>Đáp án đúng: D. festival</b><br>• <b>A. composer</b> /kəmˈpəʊzə(r)/ → nhấn âm <b>2</b><br>• <b>B. museum</b> /mjuˈziːəm/ → nhấn âm <b>2</b><br>• <b>C. musician</b> /mjuˈzɪʃn/ → nhấn âm <b>2</b> (trước đuôi -ian)<br>• <b>D. festival</b> /ˈfestɪvl/ → nhấn âm <b>1</b>."}, {"id": "S03", "unit": "Unit 4", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. instrument", "B. gallery", "C. originate", "D. cinema"], "answer": 2, "explanation": "<b>Đáp án đúng: C. originate</b><br>• <b>A. instrument</b> /ˈɪnstrəmənt/ → nhấn âm <b>1</b><br>• <b>B. gallery</b> /ˈɡæləri/ → nhấn âm <b>1</b><br>• <b>C. originate</b> /əˈrɪdʒɪneɪt/ → nhấn âm <b>2</b> (từ 4 âm tiết đuôi -ate nhấn âm 3 từ cuối lên)<br>• <b>D. cinema</b> /ˈsɪnəmə/ → nhấn âm <b>1</b>."}, {"id": "S04", "unit": "Unit 4", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. anthem", "B. crayon", "C. control", "D. artist"], "answer": 2, "explanation": "<b>Đáp án đúng: C. control</b><br>• <b>A. anthem</b> /ˈænθəm/ → nhấn âm <b>1</b><br>• <b>B. crayon</b> /ˈkreɪən/ → nhấn âm <b>1</b><br>• <b>C. control</b> /kənˈtrəʊl/ → nhấn âm <b>2</b><br>• <b>D. artist</b> /ˈɑːtɪst/ → nhấn âm <b>1</b>."}, {"id": "S05", "unit": "Unit 4", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. exhibition", "B. photography", "C. traditional", "D. originate"], "answer": 0, "explanation": "<b>Đáp án đúng: A. exhibition</b><br>• <b>A. exhibition</b> /ˌeksɪˈbɪʃn/ → nhấn âm <b>3</b> (trước đuôi -tion)<br>• <b>B. photography</b> /fəˈtɒɡrəfi/ → nhấn âm <b>2</b> (trước đuôi -phy)<br>• <b>C. traditional</b> /trəˈdɪʃənl/ → nhấn âm <b>2</b><br>• <b>D. originate</b> /əˈrɪdʒɪneɪt/ → nhấn âm <b>2</b>."}, {"id": "S06", "unit": "Unit 4", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. paintbrush", "B. sculpture", "C. guitar", "D. crayon"], "answer": 2, "explanation": "<b>Đáp án đúng: C. guitar</b><br>• <b>A. paintbrush</b> /ˈpeɪntbrʌʃ/ → nhấn âm <b>1</b><br>• <b>B. sculpture</b> /ˈskʌlptʃə(r)/ → nhấn âm <b>1</b><br>• <b>C. guitar</b> /ɡɪˈtɑː(r)/ → nhấn âm <b>2</b><br>• <b>D. crayon</b> /ˈkreɪən/ → nhấn âm <b>1</b>."}, {"id": "S07", "unit": "Unit 5", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. omelette", "B. pancake", "C. recipe", "D. prepare"], "answer": 3, "explanation": "<b>Đáp án đúng: D. prepare</b><br>• <b>A. omelette</b> /ˈɒmlət/ → nhấn âm <b>1</b><br>• <b>B. pancake</b> /ˈpænkeɪk/ → nhấn âm <b>1</b><br>• <b>C. recipe</b> /ˈresəpi/ → nhấn âm <b>1</b><br>• <b>D. prepare</b> /prɪˈpeə(r)/ → nhấn âm <b>2</b> (động từ 2 âm tiết)."}, {"id": "S08", "unit": "Unit 5", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. ingredient", "B. mineral", "C. turmeric", "D. vinegar"], "answer": 0, "explanation": "<b>Đáp án đúng: A. ingredient</b><br>• <b>A. ingredient</b> /ɪnˈɡriːdiənt/ → nhấn âm <b>2</b><br>• <b>B. mineral</b> /ˈmɪnərəl/ → nhấn âm <b>1</b><br>• <b>C. turmeric</b> /ˈtɜːmərɪk/ → nhấn âm <b>1</b><br>• <b>D. vinegar</b> /ˈvɪnɪɡə(r)/ → nhấn âm <b>1</b>."}, {"id": "S09", "unit": "Unit 5", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. butter", "B. pepper", "C. noodles", "D. delicious"], "answer": 3, "explanation": "<b>Đáp án đúng: D. delicious</b><br>• <b>A. butter</b> /ˈbʌtə(r)/ → nhấn âm <b>1</b><br>• <b>B. pepper</b> /ˈpepə(r)/ → nhấn âm <b>1</b><br>• <b>C. noodles</b> /ˈnuːdlz/ → nhấn âm <b>1</b><br>• <b>D. delicious</b> /dɪˈlɪʃəs/ → nhấn âm <b>2</b> (trước đuôi -ious)."}, {"id": "S10", "unit": "Unit 5", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. mineral", "B. turmeric", "C. vinegar", "D. tomato"], "answer": 3, "explanation": "<b>Đáp án đúng: D. tomato</b><br>• <b>A. mineral</b> /ˈmɪnərəl/ → nhấn âm <b>1</b><br>• <b>B. turmeric</b> /ˈtɜːmərɪk/ → nhấn âm <b>1</b><br>• <b>C. vinegar</b> /ˈvɪnɪɡə(r)/ → nhấn âm <b>1</b><br>• <b>D. tomato</b> /təˈmɑːtəʊ/ → nhấn âm <b>2</b>."}, {"id": "S11", "unit": "Unit 5", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. boneless", "B. fragrant", "C. stewing", "D. enjoy"], "answer": 3, "explanation": "<b>Đáp án đúng: D. enjoy</b><br>• <b>A. boneless</b> /ˈbəʊnləs/ → nhấn âm <b>1</b><br>• <b>B. fragrant</b> /ˈfreɪɡrənt/ → nhấn âm <b>1</b><br>• <b>C. stewing</b> /ˈstjuːɪŋ/ → nhấn âm <b>1</b><br>• <b>D. enjoy</b> /ɪnˈdʒɔɪ/ → nhấn âm <b>2</b>."}, {"id": "S12", "unit": "Unit 5", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. cucumber", "B. potato", "C. onion", "D. omelette"], "answer": 1, "explanation": "<b>Đáp án đúng: B. potato</b><br>• <b>A. cucumber</b> /ˈkjuːkʌmbə(r)/ → nhấn âm <b>1</b><br>• <b>B. potato</b> /pəˈteɪtəʊ/ → nhấn âm <b>2</b><br>• <b>C. onion</b> /ˈʌnjən/ → nhấn âm <b>1</b><br>• <b>D. omelette</b> /ˈɒmlət/ → nhấn âm <b>1</b>."}, {"id": "S13", "unit": "Unit 5", "type": "Stress", "prompt": "Choose the word that has a different stress pattern from the others.", "options": ["A. lemonade", "B. mineral", "C. omelette", "D. vegetable"], "answer": 0, "explanation": "<b>Đáp án đúng: A. lemonade</b><br>• <b>A. lemonade</b> /ˌleməˈneɪd/ → nhấn âm <b>3</b> (đuôi -ade nhận trọng âm)<br>• <b>B. mineral</b> /ˈmɪnərəl/ → nhấn âm <b>1</b><br>• <b>C. omelette</b> /ˈɒmlət/ → nhấn âm <b>1</b><br>• <b>D. vegetable</b> /ˈvedʒtəbl/ → nhấn âm <b>1</b>."}, {"id": "M01", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "Classical music is not ______ exciting ______ rock music.", "options": ["A. as / as", "B. so / than", "C. more / as", "D. the same / as"], "answer": 0, "explanation": "<b>Đáp án đúng: A. as / as</b><br>• <b>Dịch nghĩa:</b> Nhạc cổ điển không sôi động bằng nhạc rock.<br>• <b>Ngữ pháp:</b> So sánh không bằng: <code>S + be + not + as/so + adj + as + N/pronoun</code>."}, {"id": "M02", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "This painting is quite ______ from the one I saw at the museum last week.", "options": ["A. same", "B. like", "C. different", "D. as"], "answer": 2, "explanation": "<b>Đáp án đúng: C. different</b><br>• <b>Dịch nghĩa:</b> Bức tranh này khá khác biệt so với bức tranh tôi thấy ở bảo tàng tuần trước.<br>• <b>Ngữ pháp:</b> Cụm từ cố định <code>different from</code> (khác với)."}, {"id": "M03", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "My brother and I have ______ taste in music; we both love pop and jazz.", "options": ["A. different", "B. the same", "C. like", "D. as"], "answer": 1, "explanation": "<b>Đáp án đúng: B. the same</b><br>• <b>Dịch nghĩa:</b> Anh trai tôi và tôi có cùng gu âm nhạc; cả hai đều thích pop và jazz.<br>• <b>Ngữ pháp:</b> <code>the same + danh từ</code> (cùng một...)."}, {"id": "M04", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "Water puppetry is a special traditional ______ form in Viet Nam.", "options": ["A. art", "B. music", "C. sport", "D. science"], "answer": 0, "explanation": "<b>Đáp án đúng: A. art</b><br>• <b>Dịch nghĩa:</b> Múa rối nước là một loại hình nghệ thuật truyền thống đặc biệt ở Việt Nam.<br>• <b>Từ vựng Unit 4:</b> <code>art form</code> (loại hình nghệ thuật)."}, {"id": "M05", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "Trinh Cong Son is one of Viet Nam's greatest ______.", "options": ["A. actors", "B. composers", "C. painters", "D. puppeteers"], "answer": 1, "explanation": "<b>Đáp án đúng: B. composers</b><br>• <b>Dịch nghĩa:</b> Trịnh Công Sơn là một trong những nhà soạn nhạc vĩ đại nhất của Việt Nam.<br>• <b>Từ vựng Unit 4:</b> <code>composer</code> (nhà soạn nhạc)."}, {"id": "M06", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "Dong Ho paintings are made on ______ paper with beautiful natural colours.", "options": ["A. traditional", "B. tradition", "C. traditionally", "D. traditions"], "answer": 0, "explanation": "<b>Đáp án đúng: A. traditional</b><br>• <b>Dịch nghĩa:</b> Tranh Đông Hồ được làm trên giấy truyền thống với màu sắc tự nhiên đẹp mắt.<br>• <b>Từ loại:</b> Trước danh từ <i>paper</i> cần tính từ → <code>traditional</code>."}, {"id": "M07", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "Your camera is very modern, ______ mine is quite old.", "options": ["A. so", "B. because", "C. but", "D. and"], "answer": 2, "explanation": "<b>Đáp án đúng: C. but</b><br>• <b>Dịch nghĩa:</b> Máy ảnh của bạn rất hiện đại, nhưng máy của tôi thì khá cũ.<br>• <b>Ngữ pháp:</b> Liên từ chỉ sự tương phản giữa hai mệnh đề: <code>but</code>."}, {"id": "M08", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "The ______ of the water puppet show are controlled by puppeteers behind a screen.", "options": ["A. portraits", "B. puppets", "C. instruments", "D. galleries"], "answer": 1, "explanation": "<b>Đáp án đúng: B. puppets</b><br>• <b>Dịch nghĩa:</b> Những con rối của buổi biểu diễn múa rối nước được điều khiển bởi các nghệ nhân sau tấm màn.<br>• <b>Từ vựng Unit 4:</b> <code>puppet</code> (con rối), <code>screen</code> (tấm màn)."}, {"id": "M09", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "My sister can play several musical ______, such as the guitar, piano, and violin.", "options": ["A. tools", "B. machines", "C. instruments", "D. equipments"], "answer": 2, "explanation": "<b>Đáp án đúng: C. instruments</b><br>• <b>Dịch nghĩa:</b> Chị gái tôi có thể chơi một vài nhạc cụ như ghi-ta, piano và vi-ô-lông.<br>• <b>Từ vựng Unit 4:</b> <code>musical instruments</code> (nhạc cụ)."}, {"id": "M10", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "Today's art exhibition is ______ interesting as the one last month.", "options": ["A. more", "B. as", "C. like", "D. different"], "answer": 1, "explanation": "<b>Đáp án đúng: B. as</b><br>• <b>Dịch nghĩa:</b> Triển lãm nghệ thuật hôm nay thú vị ngang với triển lãm tháng trước.<br>• <b>Ngữ pháp:</b> So sánh ngang bằng: <code>as + adj + as</code>."}, {"id": "M11", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "Water puppetry ______ in the villages of the Red River Delta in northern Viet Nam.", "options": ["A. originated", "B. performed", "C. painted", "D. composed"], "answer": 0, "explanation": "<b>Đáp án đúng: A. originated</b><br>• <b>Dịch nghĩa:</b> Múa rối nước bắt nguồn từ các ngôi làng ở đồng bằng sông Hồng miền Bắc Việt Nam.<br>• <b>Từ vựng Unit 4:</b> <code>originate in</code> (bắt nguồn từ)."}, {"id": "M12", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "A ______ is a painting, drawing, or photograph of a person, especially the head and shoulders.", "options": ["A. landscape", "B. portrait", "C. sculpture", "D. anthem"], "answer": 1, "explanation": "<b>Đáp án đúng: B. portrait</b><br>• <b>Dịch nghĩa:</b> Tranh chân dung là bức vẽ hoặc ảnh chụp một người, đặc biệt phần đầu và vai.<br>• <b>Từ vựng Unit 4:</b> <code>portrait</code> (tranh chân dung)."}, {"id": "M13", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "Everyone stands up and sings the national ______ before important ceremonies.", "options": ["A. folk song", "B. poem", "C. anthem", "D. concert"], "answer": 2, "explanation": "<b>Đáp án đúng: C. anthem</b><br>• <b>Dịch nghĩa:</b> Mọi người đứng dậy và hát quốc ca trước các buổi lễ quan trọng.<br>• <b>Từ vựng Unit 4:</b> <code>national anthem</code> (quốc ca)."}, {"id": "M14", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "Her new dress looks ______ a princess's gown.", "options": ["A. as", "B. like", "C. same", "D. different"], "answer": 1, "explanation": "<b>Đáp án đúng: B. like</b><br>• <b>Dịch nghĩa:</b> Chiếc váy mới của cô ấy trông giống như váy công chúa.<br>• <b>Ngữ pháp:</b> <code>look like + danh từ</code> (trông giống như)."}, {"id": "M15", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "We went to the art ______ yesterday to see works by famous Vietnamese painters.", "options": ["A. gallery", "B. stadium", "C. cinema", "D. bakery"], "answer": 0, "explanation": "<b>Đáp án đúng: A. gallery</b><br>• <b>Dịch nghĩa:</b> Hôm qua chúng tôi đã đến phòng trưng bày nghệ thuật để xem tác phẩm của các họa sĩ nổi tiếng Việt Nam.<br>• <b>Từ vựng Unit 4:</b> <code>art gallery</code> (phòng trưng bày nghệ thuật)."}, {"id": "M16", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "I don't like horror films, and my sister doesn't like them, ______.", "options": ["A. too", "B. either", "C. so", "D. neither"], "answer": 1, "explanation": "<b>Đáp án đúng: B. either</b><br>• <b>Dịch nghĩa:</b> Tôi không thích phim kinh dị, và em gái tôi cũng không thích.<br>• <b>Ngữ pháp Unit 4:</b> Đồng tình phủ định cuối câu (sau <i>doesn't / don't</i>) dùng <code>either</code>; câu khẳng định mới dùng <i>too</i>."}, {"id": "M17", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "Tickets for the live ______ sold out within two hours.", "options": ["A. concert", "B. paintbrush", "C. crayon", "D. camera"], "answer": 0, "explanation": "<b>Đáp án đúng: A. concert</b><br>• <b>Dịch nghĩa:</b> Vé cho buổi hòa nhạc trực tiếp đã bán hết sạch trong vòng hai giờ.<br>• <b>Từ vựng Unit 4:</b> <code>live concert</code> (buổi hòa nhạc trực tiếp)."}, {"id": "M18", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "Students in our school ______ a traditional dance at the festival next Sunday.", "options": ["A. will perform", "B. performed", "C. performs", "D. performing"], "answer": 0, "explanation": "<b>Đáp án đúng: A. will perform</b><br>• <b>Dịch nghĩa:</b> Học sinh trường chúng tôi sẽ biểu diễn điệu múa truyền thống vào Chủ nhật tới.<br>• <b>Ngữ pháp:</b> Trạng từ tương lai <i>next Sunday</i> → thì Tương lai đơn <code>will + V-inf</code>."}, {"id": "M19", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "Life in the countryside is ______ from life in a big city.", "options": ["A. the same", "B. different", "C. similar", "D. as"], "answer": 1, "explanation": "<b>Đáp án đúng: B. different</b><br>• <b>Dịch nghĩa:</b> Cuộc sống ở nông thôn khác với cuộc sống ở thành phố lớn.<br>• <b>Ngữ pháp:</b> <code>different from</code> (khác với)."}, {"id": "M20", "unit": "Unit 4", "type": "Vocabulary & Grammar", "prompt": "This year's music festival is ______ the one last year — both are held in the city square.", "options": ["A. different from", "B. the same as", "C. not as", "D. more than"], "answer": 1, "explanation": "<b>Đáp án đúng: B. the same as</b><br>• <b>Dịch nghĩa:</b> Lễ hội âm nhạc năm nay giống như năm ngoái — cả hai đều tổ chức tại quảng trường thành phố.<br>• <b>Ngữ pháp:</b> <code>be the same as</code> (giống với)."}, {"id": "M21", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "How ______ butter do we need to make these pancakes?", "options": ["A. many", "B. much", "C. some", "D. any"], "answer": 1, "explanation": "<b>Đáp án đúng: B. much</b><br>• <b>Dịch nghĩa:</b> Chúng ta cần bao nhiêu bơ để làm những chiếc bánh kếp này?<br>• <b>Ngữ pháp Unit 5:</b> <i>butter</i> (bơ) là danh từ không đếm được → dùng <code>How much</code>."}, {"id": "M22", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "There isn't ______ milk left in the fridge. Can you buy a carton on your way home?", "options": ["A. some", "B. any", "C. many", "D. a few"], "answer": 1, "explanation": "<b>Đáp án đúng: B. any</b><br>• <b>Dịch nghĩa:</b> Không còn chút sữa nào trong tủ lạnh cả.<br>• <b>Ngữ pháp Unit 5:</b> Trong câu phủ định (<i>isn't</i>) với danh từ không đếm được (<i>milk</i>), dùng <code>any</code>."}, {"id": "M23", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "Would you like ______ sugar in your coffee?", "options": ["A. some", "B. any", "C. many", "D. a"], "answer": 0, "explanation": "<b>Đáp án đúng: A. some</b><br>• <b>Dịch nghĩa:</b> Bạn có muốn thêm một chút đường vào cà phê không?<br>• <b>Ngữ pháp Unit 5:</b> Câu lời mời/đề nghị lịch sự <code>Would you like...?</code> luôn dùng <code>some</code>."}, {"id": "M24", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "To make an omelette, first ______ the eggs together with salt and pepper in a bowl.", "options": ["A. fold", "B. beat", "C. simmer", "D. slice"], "answer": 1, "explanation": "<b>Đáp án đúng: B. beat</b><br>• <b>Dịch nghĩa:</b> Để làm món trứng tráng, đầu tiên hãy đánh đều trứng với muối và tiêu trong bát.<br>• <b>Từ vựng Unit 5:</b> <code>beat</code> (đánh trứng); <i>fold</i> (gấp đôi); <i>simmer</i> (ninh nhỏ lửa); <i>slice</i> (thái lát)."}, {"id": "M25", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "The broth for Pho Bo is made by ______ beef bones for a long time in a large pot.", "options": ["A. frying", "B. stewing", "C. roasting", "D. beating"], "answer": 1, "explanation": "<b>Đáp án đúng: B. stewing</b><br>• <b>Dịch nghĩa:</b> Nước dùng của Phở Bò được làm bằng cách hầm xương bò trong thời gian dài.<br>• <b>Từ vựng Unit 5:</b> <code>stew</code> (hầm, ninh); <code>broth</code> (nước dùng)."}, {"id": "M26", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "My mother bought a ______ of cooking oil and two ______ of eggs at the supermarket.", "options": ["A. bottle / cartons", "B. loaf / bars", "C. slice / tins", "D. pinch / bottles"], "answer": 0, "explanation": "<b>Đáp án đúng: A. bottle / cartons</b><br>• <b>Dịch nghĩa:</b> Mẹ tôi đã mua một chai dầu ăn và hai vỉ/hộp trứng ở siêu thị.<br>• <b>Từ vựng Unit 5:</b> <code>a bottle of cooking oil</code>, <code>a carton of eggs</code>."}, {"id": "M27", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "How ______ apples do we have in the basket?", "options": ["A. much", "B. many", "C. any", "D. little"], "answer": 1, "explanation": "<b>Đáp án đúng: B. many</b><br>• <b>Dịch nghĩa:</b> Chúng ta có bao nhiêu quả táo trong giỏ?<br>• <b>Ngữ pháp Unit 5:</b> <i>apples</i> là danh từ đếm được số nhiều → dùng <code>How many</code>."}, {"id": "M28", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "Add a ______ of salt to the soup to make it tastier.", "options": ["A. loaf", "B. pinch", "C. carton", "D. bar"], "answer": 1, "explanation": "<b>Đáp án đúng: B. pinch</b><br>• <b>Dịch nghĩa:</b> Thêm một nhúm muối vào súp để món ăn đậm đà hơn.<br>• <b>Từ vựng Unit 5:</b> <code>a pinch of salt</code> (một nhúm muối)."}, {"id": "M29", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "We only have ______ tomatoes left, so we need to buy more for the salad.", "options": ["A. a little", "B. a few", "C. much", "D. any"], "answer": 1, "explanation": "<b>Đáp án đúng: B. a few</b><br>• <b>Dịch nghĩa:</b> Chúng ta chỉ còn lại một vài quả cà chua, nên cần mua thêm để làm salad.<br>• <b>Ngữ pháp Unit 5:</b> <i>tomatoes</i> đếm được số nhiều trong câu khẳng định → dùng <code>a few</code>."}, {"id": "M30", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "______ the mixture into the frying pan and cook over medium heat for two minutes.", "options": ["A. Pour", "B. Fold", "C. Slice", "D. Peel"], "answer": 0, "explanation": "<b>Đáp án đúng: A. Pour</b><br>• <b>Dịch nghĩa:</b> Đổ hỗn hợp vào chảo rán và nấu trên lửa vừa trong hai phút.<br>• <b>Từ vựng Unit 5:</b> <code>pour ... into ...</code> (đổ/rót vào)."}, {"id": "M31", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "Green tea is a very popular ______ in Viet Nam.", "options": ["A. dish", "B. drink", "C. ingredient", "D. snack"], "answer": 1, "explanation": "<b>Đáp án đúng: B. drink</b><br>• <b>Dịch nghĩa:</b> Trà xanh là một thức uống rất phổ biến ở Việt Nam.<br>• <b>Từ vựng Unit 5:</b> <code>drink</code> (thức uống); <i>dish</i> (món ăn)."}, {"id": "M32", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "There are ______ of vegetables and fresh fruit in the kitchen.", "options": ["A. a lot", "B. much", "C. many", "D. little"], "answer": 0, "explanation": "<b>Đáp án đúng: A. a lot</b><br>• <b>Dịch nghĩa:</b> Có rất nhiều rau củ và trái cây tươi ở trong bếp.<br>• <b>Ngữ pháp Unit 5:</b> Trước giới từ <i>of</i> dùng <code>a lot of</code>."}, {"id": "M33", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "______ is the main ingredient of banh mi?", "options": ["A. Flour", "B. Turmeric", "C. Pepper", "D. Vinegar"], "answer": 0, "explanation": "<b>Đáp án đúng: A. Flour</b><br>• <b>Dịch nghĩa:</b> Nguyên liệu chính của bánh mì là gì? — Bột mì.<br>• <b>Từ vựng Unit 5:</b> <code>flour</code> (bột mì)."}, {"id": "M34", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "Please give me ______ water. I'm really thirsty after playing football.", "options": ["A. a few", "B. some", "C. many", "D. a"], "answer": 1, "explanation": "<b>Đáp án đúng: B. some</b><br>• <b>Dịch nghĩa:</b> Làm ơn cho tôi xin một ít nước.<br>• <b>Ngữ pháp Unit 5:</b> <i>water</i> không đếm được trong câu yêu cầu/khẳng định → dùng <code>some</code>."}, {"id": "M35", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "Spring rolls are ______ with minced pork, mushrooms, onions, and glass noodles.", "options": ["A. made", "B. done", "C. drunk", "D. poured"], "answer": 0, "explanation": "<b>Đáp án đúng: A. made</b><br>• <b>Dịch nghĩa:</b> Nem rán được làm từ thịt heo băm, nấm, hành tây và miến.<br>• <b>Cấu trúc Unit 5:</b> <code>be made with + nguyên liệu</code>."}, {"id": "M36", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "How many ______ of mineral water did you buy for the picnic?", "options": ["A. bottles", "B. loaves", "C. slices", "D. bowls"], "answer": 0, "explanation": "<b>Đáp án đúng: A. bottles</b><br>• <b>Dịch nghĩa:</b> Bạn đã mua bao nhiêu chai nước khoáng cho buổi dã ngoại?<br>• <b>Từ vựng Unit 5:</b> <code>a bottle of mineral water</code> (một chai nước khoáng)."}, {"id": "M37", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "This noodle soup smells so ______! What spices did you put in it?", "options": ["A. fragrant", "B. boneless", "C. bitter", "D. salty"], "answer": 0, "explanation": "<b>Đáp án đúng: A. fragrant</b><br>• <b>Dịch nghĩa:</b> Món phở/bún này thơm nức mũi!<br>• <b>Từ vựng Unit 5:</b> <code>fragrant</code> (thơm ngát, thơm phức)."}, {"id": "M38", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "Are there ______ onions in the fridge? — Yes, there are ______.", "options": ["A. any / some", "B. some / any", "C. any / any", "D. much / a few"], "answer": 0, "explanation": "<b>Đáp án đúng: A. any / some</b><br>• <b>Ngữ pháp Unit 5:</b> Câu hỏi dùng <code>any</code>; câu trả lời khẳng định dùng <code>some</code>."}, {"id": "M39", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "Can you ______ the cucumbers into thin pieces for the salad?", "options": ["A. slice", "B. pour", "C. beat", "D. boil"], "answer": 0, "explanation": "<b>Đáp án đúng: A. slice</b><br>• <b>Dịch nghĩa:</b> Bạn có thể thái dưa chuột thành từng lát mỏng cho món salad được không?<br>• <b>Từ vựng Unit 5:</b> <code>slice</code> (thái lát)."}, {"id": "M40", "unit": "Unit 5", "type": "Vocabulary & Grammar", "prompt": "I don't drink ______ coffee because it keeps me awake at night.", "options": ["A. many", "B. much", "C. a few", "D. some"], "answer": 1, "explanation": "<b>Đáp án đúng: B. much</b><br>• <b>Dịch nghĩa:</b> Tôi không uống nhiều cà phê vì nó làm tôi thức trắng đêm.<br>• <b>Ngữ pháp Unit 5:</b> <i>coffee</i> không đếm được trong câu phủ định → dùng <code>much</code>."}, {"id": "C01", "unit": "Unit 4", "type": "Communication", "prompt": "<b>Lan:</b> \"Which do you prefer, pop music or folk music?\"<br><b>Nam:</b> \"____________________\"", "options": ["A. I prefer pop music because it's lively.", "B. Yes, I love listening to music.", "C. Pop music originated in the USA.", "D. No, I don't like folk songs."], "answer": 0, "explanation": "<b>Đáp án đúng: A. I prefer pop music because it's lively.</b><br>• <b>Tình huống giao tiếp (Unit 4 - Expressing preferences):</b> Câu hỏi lựa chọn <i>Which do you prefer, A or B?</i> (Bạn thích A hay B hơn?) → Trả lời bằng <code>I prefer + A/B...</code> (Không dùng Yes/No)."}, {"id": "C02", "unit": "Unit 4", "type": "Communication", "prompt": "<b>Mai:</b> \"Would you like to go to the art gallery with me this Saturday?\"<br><b>Hoa:</b> \"____________________\"", "options": ["A. Yes, I like painting.", "B. I'd love to. Thanks!", "C. It's in the city centre.", "D. You're welcome."], "answer": 1, "explanation": "<b>Đáp án đúng: B. I'd love to. Thanks!</b><br>• <b>Tình huống giao tiếp (Unit 4 - Inviting & Accepting):</b> Lời mời lịch sự <i>Would you like to...?</i> → Đồng ý tự nhiên nhất là <code>I'd love to. Thanks!</code>"}, {"id": "C03", "unit": "Unit 4", "type": "Communication", "prompt": "<b>Tom:</b> \"What do you think of the water puppet show?\"<br><b>Linh:</b> \"____________________\"", "options": ["A. It starts at 7:30 p.m.", "B. It's fantastic! The puppets are so lively.", "C. We went there by bus.", "D. Yes, I watched it yesterday."], "answer": 1, "explanation": "<b>Đáp án đúng: B. It's fantastic! The puppets are so lively.</b><br>• <b>Tình huống giao tiếp (Unit 4 - Asking for & giving opinions):</b> <i>What do you think of...?</i> hỏi cảm nhận/đánh giá → Đáp bằng tính từ nêu ý kiến (<i>It's fantastic!</i>)."}, {"id": "C04", "unit": "Unit 4", "type": "Communication", "prompt": "<b>Minh:</b> \"I think Trinh Cong Son's songs are very meaningful.\"<br><b>Phong:</b> \"____________________. His music touches everyone's heart.\"", "options": ["A. I couldn't agree more", "B. Not at all", "C. Never mind", "D. Good luck"], "answer": 0, "explanation": "<b>Đáp án đúng: A. I couldn't agree more</b><br>• <b>Tình huống giao tiếp (Agreeing):</b> Vế sau bổ sung ý đồng tình (<i>Âm nhạc của ông chạm đến trái tim mọi người</i>) → Dùng thành ngữ đồng ý hoàn toàn <code>I couldn't agree more</code> (Tôi hoàn toàn đồng ý)."}, {"id": "C05", "unit": "Unit 4", "type": "Communication", "prompt": "<b>Anna:</b> \"Can you play any musical instruments?\"<br><b>Huy:</b> \"____________________\"", "options": ["A. Yes, I can play the guitar a little.", "B. I'm listening to a concert.", "C. My favourite singer is My Tam.", "D. No, I don't like art."], "answer": 0, "explanation": "<b>Đáp án đúng: A. Yes, I can play the guitar a little.</b><br>• <b>Tình huống giao tiếp:</b> Câu hỏi khả năng <i>Can you...?</i> → Đáp <code>Yes, I can... / No, I can't.</code>"}, {"id": "C06", "unit": "Unit 4", "type": "Communication", "prompt": "<b>Vy:</b> \"Let's go to the school music festival tonight!\"<br><b>Khoa:</b> \"____________________. I have to finish my English project.\"", "options": ["A. Great idea! Let's go.", "B. I'd love to, but I can't.", "C. Yes, please.", "D. That's very kind of you."], "answer": 1, "explanation": "<b>Đáp án đúng: B. I'd love to, but I can't.</b><br>• <b>Tình huống giao tiếp (Declining politely):</b> Vế sau đưa ra lý do bận (<i>phải hoàn thành dự án tiếng Anh</i>) → Từ chối lịch sự bằng <code>I'd love to, but I can't.</code>"}, {"id": "C07", "unit": "Unit 4", "type": "Communication", "prompt": "<b>Peter:</b> \"How often do you go to a live concert?\"<br><b>Trang:</b> \"____________________\"", "options": ["A. About twice a year.", "B. For two hours.", "C. Last weekend.", "D. At the City Theatre."], "answer": 0, "explanation": "<b>Đáp án đúng: A. About twice a year.</b><br>• <b>Tình huống giao tiếp:</b> <i>How often...?</i> hỏi tần suất → Đáp bằng trạng từ/cụm từ chỉ tần suất (<i>twice a year</i>: 2 lần một năm)."}, {"id": "C08", "unit": "Unit 4", "type": "Communication", "prompt": "<b>Nga:</b> \"Look at this portrait I drew for my art class!\"<br><b>Ben:</b> \"____________________\"", "options": ["A. What a lovely painting! You're so talented.", "B. Thanks for your help.", "C. I'm sorry I'm late.", "D. No, it isn't mine."], "answer": 0, "explanation": "<b>Đáp án đúng: A. What a lovely painting! You're so talented.</b><br>• <b>Tình huống giao tiếp (Complimenting):</b> Khen ngợi tác phẩm nghệ thuật của bạn → Dùng câu cảm thán <code>What a lovely painting!</code>"}, {"id": "C09", "unit": "Unit 4", "type": "Communication", "prompt": "<b>Duc:</b> \"I don't really enjoy heavy metal music.\"<br><b>Thao:</b> \"____________________. It's way too noisy for me.\"", "options": ["A. Me too", "B. Neither do I", "C. So do I", "D. I do, too"], "answer": 1, "explanation": "<b>Đáp án đúng: B. Neither do I</b><br>• <b>Tình huống giao tiếp:</b> Đồng tình với một câu phủ định (<i>I don't...</i>) → Dùng <code>Neither do I</code> hoặc <code>Me neither</code>."}, {"id": "C10", "unit": "Unit 4", "type": "Communication", "prompt": "<b>Tourist:</b> \"Excuse me, where is the Fine Arts Museum?\"<br><b>Student:</b> \"____________________\"", "options": ["A. It opens at 8 a.m.", "B. Go straight ahead and turn left at the traffic lights.", "C. There are many famous paintings there.", "D. Tickets cost 40,000 dong."], "answer": 1, "explanation": "<b>Đáp án đúng: B. Go straight ahead and turn left at the traffic lights.</b><br>• <b>Tình huống giao tiếp:</b> Hỏi đường <i>Where is...?</i> → Đáp bằng chỉ đường."}, {"id": "C11", "unit": "Unit 5", "type": "Communication", "prompt": "<b>Customer:</b> \"How much is a bowl of beef noodle soup?\"<br><b>Waiter:</b> \"____________________\"", "options": ["A. It's 50,000 dong.", "B. There are two bowls.", "C. Yes, it's very delicious.", "D. I'd like some beef."], "answer": 0, "explanation": "<b>Đáp án đúng: A. It's 50,000 dong.</b><br>• <b>Tình huống giao tiếp (Unit 5 - Asking about prices):</b> <i>How much is...?</i> hỏi giá tiền → Đáp bằng số tiền."}, {"id": "C12", "unit": "Unit 5", "type": "Communication", "prompt": "<b>Waitress:</b> \"What would you like to drink?\"<br><b>Mark:</b> \"____________________\"", "options": ["A. I'd like a glass of iced lemon tea, please.", "B. I like eating fried chicken.", "C. Two bowls of Pho, please.", "D. Yes, I'm very thirsty."], "answer": 0, "explanation": "<b>Đáp án đúng: A. I'd like a glass of iced lemon tea, please.</b><br>• <b>Tình huống giao tiếp (Unit 5 - Ordering at a restaurant):</b> <i>What would you like to drink?</i> hỏi gọi đồ uống → Chọn món đồ uống (<i>a glass of iced lemon tea</i>)."}, {"id": "C13", "unit": "Unit 5", "type": "Communication", "prompt": "<b>Mom:</b> \"Would you like some more spring rolls?\"<br><b>Tuan:</b> \"____________________. I'm really full now.\"", "options": ["A. Yes, please.", "B. No, thanks.", "C. Here you are.", "D. That sounds great!"], "answer": 1, "explanation": "<b>Đáp án đúng: B. No, thanks.</b><br>• <b>Tình huống giao tiếp (Offering food/drink):</b> Vế sau giải thích <i>I'm really full now</i> (Con no lắm rồi) → Từ chối lời mời ăn uống lịch sự bằng <code>No, thanks.</code>"}, {"id": "C14", "unit": "Unit 5", "type": "Communication", "prompt": "<b>Lan:</b> \"What do we need to make an omelette?\"<br><b>Nhi:</b> \"____________________\"", "options": ["A. We need eggs, cooking oil, salt, and pepper.", "B. Beat the eggs in a bowl first.", "C. It takes about five minutes.", "D. I eat omelettes for breakfast."], "answer": 0, "explanation": "<b>Đáp án đúng: A. We need eggs, cooking oil, salt, and pepper.</b><br>• <b>Tình huống giao tiếp (Unit 5 - Asking about ingredients):</b> <i>What do we need to make...?</i> hỏi nguyên liệu → Liệt kê các nguyên liệu."}, {"id": "C15", "unit": "Unit 5", "type": "Communication", "prompt": "<b>Shop assistant:</b> \"Can I help you?\"<br><b>Mrs. Ha:</b> \"____________________\"", "options": ["A. Yes, I'd like two cartons of fresh milk and a loaf of bread.", "B. No, thank you. I'm a teacher.", "C. The supermarket is over there.", "D. They are 35,000 dong."], "answer": 0, "explanation": "<b>Đáp án đúng: A. Yes, I'd like two cartons of fresh milk and a loaf of bread.</b><br>• <b>Tình huống giao tiếp (At the shop):</b> Nhân viên bán hàng chào hỏi <i>Can I help you?</i> → Khách nêu món hàng muốn mua."}, {"id": "C16", "unit": "Unit 5", "type": "Communication", "prompt": "<b>Jack:</b> \"How many bottles of water should we bring for the trip?\"<br><b>Kien:</b> \"____________________\"", "options": ["A. About six bottles, I think.", "B. It's 10,000 dong each.", "C. Yes, there is some water.", "D. Because it's very hot."], "answer": 0, "explanation": "<b>Đáp án đúng: A. About six bottles, I think.</b><br>• <b>Tình huống giao tiếp:</b> <i>How many...?</i> hỏi số lượng → Trả lời bằng số lượng cụ thể."}, {"id": "C17", "unit": "Unit 5", "type": "Communication", "prompt": "<b>David:</b> \"What's your favourite Vietnamese dish?\"<br><b>Phuong:</b> \"____________________\"", "options": ["A. It's Bun Cha. I eat it every week!", "B. I usually drink green tea.", "C. Cooking is my hobby.", "D. It's made with rice flour."], "answer": 0, "explanation": "<b>Đáp án đúng: A. It's Bun Cha. I eat it every week!</b><br>• <b>Tình huống giao tiếp:</b> <i>What's your favourite Vietnamese dish?</i> hỏi món ăn yêu thích (<i>dish</i> = món ăn, khác với <i>drink</i> = đồ uống)."}, {"id": "C18", "unit": "Unit 5", "type": "Communication", "prompt": "<b>Cashier:</b> \"Here is your change and receipt.\"<br><b>Customer:</b> \"____________________\"", "options": ["A. Thank you very much.", "B. You're welcome.", "C. It's too expensive.", "D. Keep the menu, please."], "answer": 0, "explanation": "<b>Đáp án đúng: A. Thank you very much.</b><br>• <b>Tình huống giao tiếp:</b> Thu ngân đưa tiền thừa và hóa đơn (<i>Here is your change and receipt</i>) → Khách cảm ơn."}, {"id": "C19", "unit": "Unit 5", "type": "Communication", "prompt": "<b>Quang:</b> \"How does the chicken soup taste?\"<br><b>Chi:</b> \"____________________\"", "options": ["A. It's a bit salty, so let's add some water.", "B. My mom cooked it this morning.", "C. There are two bowls on the table.", "D. We eat it with bread."], "answer": 0, "explanation": "<b>Đáp án đúng: A. It's a bit salty, so let's add some water.</b><br>• <b>Tình huống giao tiếp:</b> <i>How does... taste?</i> hỏi hương vị món ăn → Đáp bằng tính từ chỉ vị giác (<i>salty, sweet, sour, delicious...</i>)."}, {"id": "C20", "unit": "Unit 5", "type": "Communication", "prompt": "<b>Chef:</b> \"Don't forget to preheat the oven before baking the cake.\"<br><b>Student:</b> \"____________________\"", "options": ["A. Got it. I'll turn it on right now.", "B. The cake tastes sweet.", "C. I bought some flour yesterday.", "D. No, I don't like ovens."], "answer": 0, "explanation": "<b>Đáp án đúng: A. Got it. I'll turn it on right now.</b><br>• <b>Tình huống giao tiếp (Following cooking instructions):</b> Lời nhắc nhở <i>Don't forget to...</i> → Phản hồi xác nhận thực hiện ngay."}, {"id": "N01", "unit": "Unit 4", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-red\"><div class=\"sign-icon\">📷🚫</div><div class=\"sign-title\">NO FLASH PHOTOGRAPHY</div><div class=\"sign-body\">Flash light can damage the old paintings in this gallery.</div></div>", "prompt": "What does this sign in the art gallery mean?", "options": ["A. Visitors are not allowed to take photos with flash.", "B. Visitors cannot enter the art gallery today.", "C. Visitors must buy a camera before entering.", "D. Flash photography is free for all visitors."], "answer": 0, "explanation": "<b>Đáp án đúng: A. Visitors are not allowed to take photos with flash.</b><br>• <b>Dịch biển báo:</b> CẤM CHỤP ẢNH CÓ ĐÈN FLASH. Ánh đèn flash có thể làm hỏng các bức tranh cổ trong phòng trưng bày này.<br>• <b>Từ khóa:</b> <code>No flash photography</code> = <code>not allowed to take photos with flash</code>."}, {"id": "N02", "unit": "Unit 4", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-amber\"><div class=\"sign-icon\">🤫🎻</div><div class=\"sign-title\">CONCERT IN PROGRESS</div><div class=\"sign-body\">Please turn off your mobile phones and keep silent.</div></div>", "prompt": "What does this notice say?", "options": ["A. You can make phone calls outside the hall.", "B. You must switch off your phones and stay quiet during the concert.", "C. The concert has already finished.", "D. You should bring your own musical instruments."], "answer": 1, "explanation": "<b>Đáp án đúng: B. You must switch off your phones and stay quiet during the concert.</b><br>• <b>Dịch thông báo:</b> BUỔI HÒA NHẠC ĐANG DIỄN RA. Vui lòng tắt điện thoại di động và giữ im lặng.<br>• <b>Từ đồng nghĩa:</b> <code>turn off</code> = <code>switch off</code>; <code>keep silent</code> = <code>stay quiet</code>."}, {"id": "N03", "unit": "Unit 4", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-red\"><div class=\"sign-icon\">🖼️✋❌</div><div class=\"sign-title\">DO NOT TOUCH THE SCULPTURES</div><div class=\"sign-body\">Please keep behind the yellow line.</div></div>", "prompt": "What must visitors do when they see this sign?", "options": ["A. Stand behind the yellow line and do not touch the artworks.", "B. Touch the sculptures gently to feel the wood.", "C. Cross the yellow line to take a closer look.", "D. Help the staff clean the sculptures."], "answer": 0, "explanation": "<b>Đáp án đúng: A. Stand behind the yellow line and do not touch the artworks.</b><br>• <b>Dịch biển báo:</b> KHÔNG CHẠM VÀO CÁC TÁC PHẨM ĐIÊU KHẮC. Vui lòng đứng sau vạch màu vàng."}, {"id": "N04", "unit": "Unit 4", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-blue\"><div class=\"sign-icon\">🎭🎟️</div><div class=\"sign-title\">WATER PUPPET THEATRE</div><div class=\"sign-body\">Tonight's 8:00 PM show is SOLD OUT. Tickets available for tomorrow.</div></div>", "prompt": "What does this notice tell us?", "options": ["A. You can still buy tickets for tonight's 8:00 PM show.", "B. There are no tickets left for tonight, but you can buy tickets for tomorrow.", "C. The theatre is closed tomorrow.", "D. Tonight's show is free for everyone."], "answer": 1, "explanation": "<b>Đáp án đúng: B. There are no tickets left for tonight, but you can buy tickets for tomorrow.</b><br>• <b>Từ khóa:</b> <code>SOLD OUT</code> = đã bán hết sạch vé (<i>no tickets left</i>)."}, {"id": "N05", "unit": "Unit 4", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-green\"><div class=\"sign-icon\">🎨🆓</div><div class=\"sign-title\">DONG HO FOLK PAINTING EXHIBITION</div><div class=\"sign-body\">Free admission for students with a valid school ID card.</div></div>", "prompt": "Who can enter the exhibition without paying?", "options": ["A. All adults and tourists.", "B. Students who show their valid student ID card.", "C. Only art teachers.", "D. Nobody; everyone must pay full price."], "answer": 1, "explanation": "<b>Đáp án đúng: B. Students who show their valid student ID card.</b><br>• <b>Từ khóa:</b> <code>Free admission</code> = miễn phí vé vào cửa."}, {"id": "N06", "unit": "Unit 4", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-amber\"><div class=\"sign-icon\">🎒🔒</div><div class=\"sign-title\">LARGE BAGS &amp; BACKPACKS</div><div class=\"sign-body\">Must be left at the cloakroom before entering the museum.</div></div>", "prompt": "What does this notice mean?", "options": ["A. You cannot carry large backpacks inside the museum.", "B. You can buy backpacks at the cloakroom.", "C. Small handbags must be left outside.", "D. The museum sells traditional bags."], "answer": 0, "explanation": "<b>Đáp án đúng: A. You cannot carry large backpacks inside the museum.</b><br>• <b>Dịch thông báo:</b> Túi xách lớn và ba lô phải được gửi tại phòng gửi đồ (<i>cloakroom</i>) trước khi vào bảo tàng."}, {"id": "N07", "unit": "Unit 4", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-blue\"><div class=\"sign-icon\">🎸🏫</div><div class=\"sign-title\">SCHOOL MUSIC CLUB AUDITION</div><div class=\"sign-body\">Friday, 4:30 PM – Room 204. Bring your own instrument if possible!</div></div>", "prompt": "Which statement is TRUE according to the notice?", "options": ["A. The audition takes place on Friday morning.", "B. Students can bring their own musical instrument to the audition.", "C. The club only accepts piano players.", "D. You don't need to come to Room 204."], "answer": 1, "explanation": "<b>Đáp án đúng: B. Students can bring their own musical instrument to the audition.</b><br>• <b>Dịch thông báo:</b> Buổi thử giọng Câu lạc bộ Âm nhạc trường: Thứ Sáu, 4:30 chiều – Phòng 204. Hãy mang theo nhạc cụ của riêng bạn nếu có thể!"}, {"id": "N08", "unit": "Unit 4", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-red\"><div class=\"sign-icon\">🍔🥤🚫</div><div class=\"sign-title\">NO FOOD OR DRINK</div><div class=\"sign-body\">Allowed inside the concert hall.</div></div>", "prompt": "What does this sign mean?", "options": ["A. You can eat snacks during the break inside the hall.", "B. Eating and drinking are prohibited inside the concert hall.", "C. Drinks are free inside the concert hall.", "D. Only bottled water is allowed to be sold here."], "answer": 1, "explanation": "<b>Đáp án đúng: B. Eating and drinking are prohibited inside the concert hall.</b><br>• <b>Từ đồng nghĩa:</b> <code>No food or drink allowed</code> = <code>Eating and drinking are prohibited</code> (Cấm ăn uống)."}, {"id": "N09", "unit": "Unit 4", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-green\"><div class=\"sign-icon\">🖌️👦👧</div><div class=\"sign-title\">CHILDREN'S ART WORKSHOP</div><div class=\"sign-body\">Every Sunday 9:00 AM – 11:00 AM. All crayons and paper provided!</div></div>", "prompt": "What do children need to bring to the workshop?", "options": ["A. Nothing — crayons and paper are already provided.", "B. Expensive oil paints and brushes.", "C. Their own wooden puppets.", "D. Traditional musical instruments."], "answer": 0, "explanation": "<b>Đáp án đúng: A. Nothing — crayons and paper are already provided.</b><br>• <b>Từ khóa:</b> <code>All crayons and paper provided</code> = Tất cả bút sáp màu và giấy vẽ đều được cung cấp sẵn."}, {"id": "N10", "unit": "Unit 4", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-amber\"><div class=\"sign-icon\">⏰🚪</div><div class=\"sign-title\">LATECOMERS</div><div class=\"sign-body\">Will not be admitted until the interval of the performance.</div></div>", "prompt": "What happens if you arrive late for the show?", "options": ["A. You can enter the theatre immediately.", "B. You have to wait until the break (interval) to enter.", "C. Your ticket will be refunded immediately.", "D. The performers will restart the show for you."], "answer": 1, "explanation": "<b>Đáp án đúng: B. You have to wait until the break (interval) to enter.</b><br>• <b>Từ vựng:</b> <code>latecomers</code> (người đến muộn); <code>interval</code> (giờ giải lao giữa buổi diễn)."}, {"id": "N11", "unit": "Unit 5", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-green\"><div class=\"sign-icon\">🍊🥤</div><div class=\"sign-title\">HAPPY HOUR SPECIAL!</div><div class=\"sign-body\">Buy 2 glasses of fresh orange juice, get 1 FREE (2:00 PM – 5:00 PM).</div></div>", "prompt": "How many glasses of orange juice do you get if you pay for two at 3:00 PM?", "options": ["A. Two glasses.", "B. Three glasses.", "C. Four glasses.", "D. Only one glass."], "answer": 1, "explanation": "<b>Đáp án đúng: B. Three glasses.</b><br>• <b>Giải thích:</b> 3:00 PM nằm trong khung giờ khuyến mãi (2:00 PM – 5:00 PM), mua 2 tặng 1 (<i>Buy 2, get 1 FREE</i>) → nhận được tổng cộng 3 ly."}, {"id": "N12", "unit": "Unit 5", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-blue\"><div class=\"sign-icon\">🧼👐</div><div class=\"sign-title\">HYGIENE NOTICE</div><div class=\"sign-body\">All kitchen staff must wash hands thoroughly before preparing food.</div></div>", "prompt": "What does this notice require kitchen staff to do?", "options": ["A. Clean their hands carefully before cooking.", "B. Wash the dishes after customers leave.", "C. Wear hats only when serving drinks.", "D. Buy fresh ingredients every morning."], "answer": 0, "explanation": "<b>Đáp án đúng: A. Clean their hands carefully before cooking.</b><br>• <b>Từ đồng nghĩa:</b> <code>wash hands thoroughly</code> = <code>clean their hands carefully</code>; <code>preparing food</code> = <code>cooking</code>."}, {"id": "N13", "unit": "Unit 5", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-amber\"><div class=\"sign-icon\">🥛❄️</div><div class=\"sign-title\">STORAGE INSTRUCTION</div><div class=\"sign-body\">Keep refrigerated below 4°C. Once opened, consume within 3 days.</div></div>", "prompt": "Where should you keep this carton of milk after opening it?", "options": ["A. In the fridge, and drink it within 3 days.", "B. On the dining table for a week.", "C. In a warm cupboard.", "D. Near the stove."], "answer": 0, "explanation": "<b>Đáp án đúng: A. In the fridge, and drink it within 3 days.</b><br>• <b>Từ vựng Unit 5:</b> <code>keep refrigerated</code> = bảo quản trong tủ lạnh (<i>in the fridge</i>); <code>consume within 3 days</code> = dùng hết trong vòng 3 ngày."}, {"id": "N14", "unit": "Unit 5", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-red\"><div class=\"sign-icon\">🌶️🔥</div><div class=\"sign-title\">WARNING: VERY SPICY DISH</div><div class=\"sign-body\">Contains fresh red chillies and black pepper.</div></div>", "prompt": "What does this sign tell customers about the dish?", "options": ["A. It is sweet and suitable for babies.", "B. It has a lot of chillies and pepper, so it is very hot/spicy.", "C. It is completely tasteless.", "D. It contains no spices at all."], "answer": 1, "explanation": "<b>Đáp án đúng: B. It has a lot of chillies and pepper, so it is very hot/spicy.</b><br>• <b>Dịch biển báo:</b> CẢNH BÁO: MÓN ĂN RẤT CAY. Có chứa ớt đỏ tươi và tiêu đen."}, {"id": "N15", "unit": "Unit 5", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-green\"><div class=\"sign-icon\">🥗🌱</div><div class=\"sign-title\">VEGETARIAN MENU AVAILABLE</div><div class=\"sign-body\">All dishes on this page are made without meat or fish.</div></div>", "prompt": "Which statement is TRUE about the dishes on this menu page?", "options": ["A. They contain beef and pork.", "B. They do not have any meat or fish.", "C. They are only served with fried chicken.", "D. They are unavailable today."], "answer": 1, "explanation": "<b>Đáp án đúng: B. They do not have any meat or fish.</b><br>• <b>Từ vựng:</b> <code>vegetarian</code> (chay); <code>made without meat or fish</code> (chế biến không có thịt hay cá)."}, {"id": "N16", "unit": "Unit 5", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-blue\"><div class=\"sign-icon\">🍜🥡</div><div class=\"sign-title\">SELF-SERVICE RESTAURANT</div><div class=\"sign-body\">Please order and pay at the counter, then collect your food here.</div></div>", "prompt": "What should customers do at this restaurant?", "options": ["A. Wait at the table for a waiter to take their money.", "B. Order and pay at the counter first, then pick up their food.", "C. Cook the noodle soup by themselves.", "D. Pay only after leaving the restaurant."], "answer": 1, "explanation": "<b>Đáp án đúng: B. Order and pay at the counter first, then pick up their food.</b><br>• <b>Từ khóa:</b> <code>Self-service</code> (tự phục vụ); <code>collect your food</code> = <code>pick up their food</code>."}, {"id": "N17", "unit": "Unit 5", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-red\"><div class=\"sign-icon\">🥜⚠️</div><div class=\"sign-title\">ALLERGY ADVICE</div><div class=\"sign-body\">This cake may contain peanuts and milk.</div></div>", "prompt": "Who should be careful before eating this cake?", "options": ["A. People who are allergic to peanuts or milk.", "B. People who love sweet desserts.", "C. People who eat vegetables every day.", "D. People who drink mineral water."], "answer": 0, "explanation": "<b>Đáp án đúng: A. People who are allergic to peanuts or milk.</b><br>• <b>Từ vựng:</b> <code>allergy</code> (dị ứng); <code>peanuts</code> (đậu phộng/lạc)."}, {"id": "N18", "unit": "Unit 5", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-amber\"><div class=\"sign-icon\">🥖🕔</div><div class=\"sign-title\">BAKERY EVENING DISCOUNT</div><div class=\"sign-body\">50% OFF all loaves of bread and pastries after 8:00 PM!</div></div>", "prompt": "What happens at the bakery after 8:00 PM?", "options": ["A. Bread and pastries are sold at half price.", "B. The bakery doubles the price of bread.", "C. All bread is given away for free.", "D. The bakery stops selling bread."], "answer": 0, "explanation": "<b>Đáp án đúng: A. Bread and pastries are sold at half price.</b><br>• <b>Từ đồng nghĩa:</b> <code>50% OFF</code> (giảm giá 50%) = <code>at half price</code> (bán nửa giá)."}, {"id": "N19", "unit": "Unit 5", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-red\"><div class=\"sign-icon\">🛒⚡</div><div class=\"sign-title\">EXPRESS CHECKOUT LANE</div><div class=\"sign-body\">For customers with 10 food items or fewer only.</div></div>", "prompt": "Who can use this checkout lane?", "options": ["A. Customers buying 10 items or less.", "B. Customers with a full trolley of 30 items.", "C. Only supermarket managers.", "D. Customers who do not buy anything."], "answer": 0, "explanation": "<b>Đáp án đúng: A. Customers buying 10 items or less.</b><br>• <b>Dịch biển báo:</b> QUẦY THANH TOÁN NHANH. Chỉ dành cho khách hàng mua từ 10 món hàng trở xuống (<i>10 items or fewer</i>)."}, {"id": "N20", "unit": "Unit 5", "type": "Signs & Notices", "signHtml": "<div class=\"sign-card sign-blue\"><div class=\"sign-icon\">🍲🔥</div><div class=\"sign-title\">CAUTION: HOT SOUP BOWL</div><div class=\"sign-body\">Please hold the tray with both hands.</div></div>", "prompt": "Why does this sign tell customers to use both hands?", "options": ["A. Because the bowl of soup is very hot.", "B. Because the bowl is empty.", "C. Because the soup is too cold.", "D. Because forks are not available."], "answer": 0, "explanation": "<b>Đáp án đúng: A. Because the bowl of soup is very hot.</b><br>• <b>Dịch biển báo:</b> CẨN THẬN: BÁT SÚP RẤT NÓNG. Vui lòng bưng khay bằng cả hai tay."}, {"id": "W01", "unit": "Unit 4", "type": "Word Form", "prompt": "Mozart was one of the most famous classical __________ in the world. <b>(COMPOSE)</b>", "options": ["A. compositions", "B. composers", "C. composing", "D. composed"], "answer": 1, "explanation": "<b>Đáp án đúng: B. composers</b><br>• <b>Dịch nghĩa:</b> Mozart là một trong những nhà soạn nhạc cổ điển nổi tiếng nhất thế giới.<br>• <b>Phân tích từ loại:</b> Sau <i>one of the + so sánh nhất + tính từ</i> cần danh từ chỉ người số nhiều → <code>composers</code>."}, {"id": "W02", "unit": "Unit 4", "type": "Word Form", "prompt": "The students gave an amazing __________ at the school music festival. <b>(PERFORM)</b>", "options": ["A. performer", "B. performing", "C. performance", "D. performed"], "answer": 2, "explanation": "<b>Đáp án đúng: C. performance</b><br>• <b>Dịch nghĩa:</b> Các học sinh đã có một màn trình diễn tuyệt vời tại lễ hội âm nhạc trường.<br>• <b>Phân tích từ loại:</b> Sau <i>an + tính từ (amazing)</i> cần danh từ → <code>performance</code>."}, {"id": "W03", "unit": "Unit 4", "type": "Word Form", "prompt": "Water puppetry is a __________ Vietnamese art form. <b>(TRADITION)</b>", "options": ["A. traditional", "B. traditionally", "C. traditions", "D. traditionalist"], "answer": 0, "explanation": "<b>Đáp án đúng: A. traditional</b><br>• <b>Dịch nghĩa:</b> Múa rối nước là một loại hình nghệ thuật truyền thống của Việt Nam.<br>• <b>Phân tích từ loại:</b> Đứng trước cụm danh từ <i>Vietnamese art form</i> cần tính từ → <code>traditional</code>."}, {"id": "W04", "unit": "Unit 4", "type": "Word Form", "prompt": "He wants to become a professional __________ when he grows up. <b>(MUSIC)</b>", "options": ["A. musical", "B. musically", "C. musician", "D. musicals"], "answer": 2, "explanation": "<b>Đáp án đúng: C. musician</b><br>• <b>Dịch nghĩa:</b> Cậu ấy muốn trở thành một nhạc công/nhạc sĩ chuyên nghiệp khi lớn lên.<br>• <b>Phân tích từ loại:</b> Sau <i>a + tính từ (professional)</i> chỉ nghề nghiệp → <code>musician</code>."}, {"id": "W05", "unit": "Unit 4", "type": "Word Form", "prompt": "There is an art __________ at the City Museum this weekend. <b>(EXHIBIT)</b>", "options": ["A. exhibitor", "B. exhibition", "C. exhibited", "D. exhibiting"], "answer": 1, "explanation": "<b>Đáp án đúng: B. exhibition</b><br>• <b>Dịch nghĩa:</b> Cuối tuần này có một cuộc triển lãm nghệ thuật tại Bảo tàng Thành phố.<br>• <b>Cụm danh từ Unit 4:</b> <code>art exhibition</code> (cuộc triển lãm nghệ thuật)."}, {"id": "W06", "unit": "Unit 4", "type": "Word Form", "prompt": "Van Gogh is a world-famous Dutch __________. <b>(PAINT)</b>", "options": ["A. painting", "B. painted", "C. painter", "D. paints"], "answer": 2, "explanation": "<b>Đáp án đúng: C. painter</b><br>• <b>Dịch nghĩa:</b> Van Gogh là một họa sĩ người Hà Lan nổi tiếng thế giới.<br>• <b>Phân tích từ loại:</b> Danh từ chỉ nghề nghiệp → <code>painter</code> (họa sĩ)."}, {"id": "W07", "unit": "Unit 4", "type": "Word Form", "prompt": "My uncle loves __________; he takes photos of nature everywhere he goes. <b>(PHOTOGRAPH)</b>", "options": ["A. photographer", "B. photographic", "C. photography", "D. photographs"], "answer": 2, "explanation": "<b>Đáp án đúng: C. photography</b><br>• <b>Dịch nghĩa:</b> Chú tôi yêu nhiếp ảnh.<br>• <b>Phân tích từ loại:</b> Danh từ chỉ bộ môn nghệ thuật → <code>photography</code>."}, {"id": "W08", "unit": "Unit 4", "type": "Word Form", "prompt": "Your opinion about the film is completely __________ from mine. <b>(DIFFER)</b>", "options": ["A. difference", "B. different", "C. differently", "D. differences"], "answer": 1, "explanation": "<b>Đáp án đúng: B. different</b><br>• <b>Phân tích từ loại:</b> Sau <i>be + trạng từ</i> và trước <i>from</i> cần tính từ → <code>different</code>."}, {"id": "W09", "unit": "Unit 4", "type": "Word Form", "prompt": "The puppets are __________ carved out of wood and then painted. <b>(CARE)</b>", "options": ["A. careful", "B. careless", "C. carefully", "D. carefulness"], "answer": 2, "explanation": "<b>Đáp án đúng: C. carefully</b><br>• <b>Phân tích từ loại:</b> Bổ nghĩa cho động từ <i>are carved</i> cần trạng từ → <code>carefully</code>."}, {"id": "W10", "unit": "Unit 4", "type": "Word Form", "prompt": "She is very __________; she can play the piano, sing, and paint well. <b>(ART)</b>", "options": ["A. artist", "B. artistic", "C. artistically", "D. arts"], "answer": 1, "explanation": "<b>Đáp án đúng: B. artistic</b><br>• <b>Phân tích từ loại:</b> Sau <i>is very</i> cần tính từ mô tả năng khiếu → <code>artistic</code> (có năng khiếu nghệ thuật)."}, {"id": "W11", "unit": "Unit 4", "type": "Word Form", "prompt": "The music festival attracted thousands of __________ from all over the country. <b>(VISIT)</b>", "options": ["A. visiting", "B. visited", "C. visitors", "D. visits"], "answer": 2, "explanation": "<b>Đáp án đúng: C. visitors</b><br>• <b>Phân tích từ loại:</b> Sau <i>thousands of</i> cần danh từ chỉ người số nhiều → <code>visitors</code>."}, {"id": "W12", "unit": "Unit 4", "type": "Word Form", "prompt": "Do you know the __________ name of this traditional folk song? <b>(ORIGIN)</b>", "options": ["A. originate", "B. original", "C. originally", "D. originality"], "answer": 1, "explanation": "<b>Đáp án đúng: B. original</b><br>• <b>Dịch nghĩa:</b> Bạn có biết tên gốc của bài dân ca truyền thống này không?<br>• <b>Phân tích từ loại:</b> Trước danh từ <i>name</i> cần tính từ → <code>original</code> (gốc, nguyên bản)."}, {"id": "W13", "unit": "Unit 5", "type": "Word Form", "prompt": "Pho is a very __________ dish in Viet Nam that every tourist should try. <b>(TASTE)</b>", "options": ["A. tasteless", "B. tasty", "C. tasting", "D. tastes"], "answer": 1, "explanation": "<b>Đáp án đúng: B. tasty</b><br>• <b>Dịch nghĩa:</b> Phở là một món ăn rất ngon ở Việt Nam.<br>• <b>Word Family:</b> <code>tasty</code> (adj: ngon miệng) ≠ <i>tasteless</i> (adj: nhạt nhẽo)."}, {"id": "W14", "unit": "Unit 5", "type": "Word Form", "prompt": "Add two __________ of sugar to the lemonade and stir well. <b>(TEASPOON)</b>", "options": ["A. teaspoon", "B. teaspoons", "C. teaspoonful", "D. spoon"], "answer": 1, "explanation": "<b>Đáp án đúng: B. teaspoons</b><br>• <b>Phân tích từ loại:</b> Sau số từ <i>two</i> cần danh từ đếm được số nhiều → <code>teaspoons</code>."}, {"id": "W15", "unit": "Unit 5", "type": "Word Form", "prompt": "I like eating __________ chicken wings with chilli sauce. <b>(FRY)</b>", "options": ["A. fry", "B. frying", "C. fried", "D. fries"], "answer": 2, "explanation": "<b>Đáp án đúng: C. fried</b><br>• <b>Phân tích từ loại:</b> Trước cụm danh từ <i>chicken wings</i> cần tính từ phân từ → <code>fried</code> (được rán/chiên)."}, {"id": "W16", "unit": "Unit 5", "type": "Word Form", "prompt": "You shouldn't eat too much __________ food because it is bad for your heart. <b>(SALT)</b>", "options": ["A. salt", "B. salty", "C. salting", "D. salts"], "answer": 1, "explanation": "<b>Đáp án đúng: B. salty</b><br>• <b>Phân tích từ loại:</b> Trước danh từ <i>food</i> cần tính từ → <code>salty</code> (mặn)."}, {"id": "W17", "unit": "Unit 5", "type": "Word Form", "prompt": "Bun Cha is a famous __________ of Ha Noi. <b>(SPECIAL)</b>", "options": ["A. specially", "B. special", "C. speciality", "D. specialize"], "answer": 2, "explanation": "<b>Đáp án đúng: C. speciality</b><br>• <b>Dịch nghĩa:</b> Bún chả là một đặc sản nổi tiếng của Hà Nội.<br>• <b>Word Family:</b> <code>speciality</code> (n: món đặc sản)."}, {"id": "W18", "unit": "Unit 5", "type": "Word Form", "prompt": "The soup is a bit __________; you should add a pinch of salt. <b>(TASTE)</b>", "options": ["A. tasty", "B. tasteless", "C. tasteful", "D. tasting"], "answer": 1, "explanation": "<b>Đáp án đúng: B. tasteless</b><br>• <b>Dịch nghĩa:</b> Món súp hơi nhạt; bạn nên thêm một nhúm muối → <code>tasteless</code> (nhạt nhẽo, thiếu vị)."}, {"id": "W19", "unit": "Unit 5", "type": "Word Form", "prompt": "__________ chicken pho is easier to eat for young children. <b>(BONE)</b>", "options": ["A. Boneless", "B. Bony", "C. Bones", "D. Bone"], "answer": 0, "explanation": "<b>Đáp án đúng: A. Boneless</b><br>• <b>Từ vựng Unit 5:</b> <code>boneless</code> (không xương, đã rút xương)."}, {"id": "W20", "unit": "Unit 5", "type": "Word Form", "prompt": "Fresh vegetables and fruit are very __________ for our body. <b>(HEALTH)</b>", "options": ["A. health", "B. healthy", "C. healthily", "D. unhealthy"], "answer": 1, "explanation": "<b>Đáp án đúng: B. healthy</b><br>• <b>Word Family:</b> <code>healthy</code> (adj: lành mạnh, tốt cho sức khỏe)."}, {"id": "W21", "unit": "Unit 5", "type": "Word Form", "prompt": "My grandmother is a wonderful __________; all her dishes are delicious. <b>(COOK)</b>", "options": ["A. cooker", "B. cook", "C. cooking", "D. cooked"], "answer": 1, "explanation": "<b>Đáp án đúng: B. cook</b><br>• <b>Bẫy từ vựng kinh điển:</b> <code>cook</code> (n) = đầu bếp (người nấu ăn), còn <i>cooker</i> (n) = nồi cơm điện / bếp nấu!"}, {"id": "W22", "unit": "Unit 5", "type": "Word Form", "prompt": "What are the main __________ to make Vietnamese spring rolls? <b>(INGREDIENT)</b>", "options": ["A. ingredient", "B. ingredients", "C. ingredience", "D. ingreding"], "answer": 1, "explanation": "<b>Đáp án đúng: B. ingredients</b><br>• <b>Phân tích từ loại:</b> Động từ to be là <i>are</i> → danh từ số nhiều <code>ingredients</code>."}, {"id": "W23", "unit": "Unit 5", "type": "Word Form", "prompt": "Lemonade is a __________ drink on hot summer days. <b>(REFRESH)</b>", "options": ["A. refresh", "B. refreshing", "C. refreshed", "D. refreshment"], "answer": 1, "explanation": "<b>Đáp án đúng: B. refreshing</b><br>• <b>Dịch nghĩa:</b> Nước chanh là một thức uống giải nhiệt sảng khoái vào ngày hè → <code>refreshing</code>."}, {"id": "W24", "unit": "Unit 5", "type": "Word Form", "prompt": "We ordered two bowls of __________ beef noodle soup for lunch. <b>(STEW)</b>", "options": ["A. stew", "B. stewed", "C. stewing", "D. stews"], "answer": 1, "explanation": "<b>Đáp án đúng: B. stewed</b><br>• <b>Dịch nghĩa:</b> Chúng tôi gọi hai bát phở bò hầm cho bữa trưa → tính từ <code>stewed</code> (được hầm/ninh)."}, {"id": "W25", "unit": "Unit 5", "type": "Word Form", "prompt": "The __________ of herbs and spices makes Pho smell wonderful. <b>(FRAGRANT)</b>", "options": ["A. fragrance", "B. fragrantly", "C. fragrant", "D. fragrances"], "answer": 0, "explanation": "<b>Đáp án đúng: A. fragrance</b><br>• <b>Phân tích từ loại:</b> Sau mạo từ <i>The</i> và trước giới từ <i>of</i> cần danh từ → <code>fragrance</code> (hương thơm)."}, {"id": "R01", "unit": "Unit 4", "type": "Sentence Rewriting", "prompt": "This painting is not the same as the original one.<br>→ This painting is _________________________________.", "options": ["A. different from the original one", "B. different with the original one", "C. the same from the original one", "D. like the original one"], "answer": 0, "explanation": "<b>Đáp án đúng: A. different from the original one</b><br>• <b>Cấu trúc biến đổi:</b> <code>not the same as</code> (không giống với) = <code>different from</code> (khác với)."}, {"id": "R02", "unit": "Unit 4", "type": "Sentence Rewriting", "prompt": "Rock music is louder than classical music.<br>→ Classical music is _________________________________.", "options": ["A. as loud as rock music", "B. not as loud as rock music", "C. louder as rock music", "D. the same loud as rock music"], "answer": 1, "explanation": "<b>Đáp án đúng: B. not as loud as rock music</b><br>• <b>Cấu trúc biến đổi:</b> <code>A + be + adj-er + than + B</code> ↔ <code>B + be + not as/so + adj + as + A</code>."}, {"id": "R03", "unit": "Unit 4", "type": "Sentence Rewriting", "prompt": "My hobby is drawing, and my sister's hobby is drawing, too.<br>→ My hobby is _________________________________.", "options": ["A. different from my sister's", "B. not as interesting as my sister's", "C. the same as my sister's", "D. the same like my sister's"], "answer": 2, "explanation": "<b>Đáp án đúng: C. the same as my sister's</b><br>• <b>Cấu trúc biến đổi:</b> <code>A + be + the same as + B</code> (giống với). Sau <i>the same</i> bắt buộc dùng <code>as</code>."}, {"id": "R04", "unit": "Unit 4", "type": "Sentence Rewriting", "prompt": "Her new phone looks like mine.<br>→ Her new phone is _________________________________.", "options": ["A. similar to mine", "B. different from mine", "C. not the same as mine", "D. as new like mine"], "answer": 0, "explanation": "<b>Đáp án đúng: A. similar to mine</b><br>• <b>Cấu trúc biến đổi:</b> <code>look like</code> (trông giống như) = <code>be similar to</code> (tương tự với)."}, {"id": "R05", "unit": "Unit 4", "type": "Sentence Rewriting", "prompt": "The film last night was more interesting than this one.<br>→ This film is _________________________________.", "options": ["A. as interesting as the film last night", "B. not as interesting as the film last night", "C. more interesting as the film last night", "D. the same interesting as the film last night"], "answer": 1, "explanation": "<b>Đáp án đúng: B. not as interesting as the film last night</b><br>• <b>Cấu trúc biến đổi:</b> So sánh hơn → so sánh không bằng (<code>not as + adj + as</code>)."}, {"id": "R06", "unit": "Unit 4", "type": "Sentence Rewriting", "prompt": "Nam is 1.65 metres tall, and Minh is 1.65 metres tall, too.<br>→ Nam is _________________________________.", "options": ["A. taller than Minh", "B. not as tall as Minh", "C. as tall as Minh", "D. different from Minh"], "answer": 2, "explanation": "<b>Đáp án đúng: C. as tall as Minh</b><br>• <b>Cấu trúc biến đổi:</b> Cao bằng nhau → <code>as + adj + as</code>."}, {"id": "R07", "unit": "Unit 4", "type": "Sentence Rewriting", "prompt": "Life in the city is different from life in the countryside.<br>→ Life in the countryside is not _________________________________.", "options": ["A. different from life in the city", "B. the same as life in the city", "C. like as life in the city", "D. similar with life in the city"], "answer": 1, "explanation": "<b>Đáp án đúng: B. the same as life in the city</b><br>• <b>Cấu trúc biến đổi:</b> <code>be different from</code> = <code>be not the same as</code>."}, {"id": "R08", "unit": "Unit 4", "type": "Sentence Rewriting", "prompt": "I like pop music better than jazz.<br>→ I prefer _________________________________.", "options": ["A. pop music to jazz", "B. pop music than jazz", "C. jazz to pop music", "D. pop music from jazz"], "answer": 0, "explanation": "<b>Đáp án đúng: A. pop music to jazz</b><br>• <b>Cấu trúc biến đổi:</b> <code>like A better than B</code> = <code>prefer A to B</code> (thích A hơn B)."}, {"id": "R09", "unit": "Unit 4", "type": "Sentence Rewriting", "prompt": "Your backpack has the same colour as my backpack.<br>→ The colour of your backpack is _________________________________.", "options": ["A. not different from my backpack", "B. the same as that of my backpack", "C. like with my backpack", "D. as same as my backpack"], "answer": 1, "explanation": "<b>Đáp án đúng: B. the same as that of my backpack</b><br>• <b>Giải thích:</b> Đại từ <i>that</i> thay thế cho danh từ số ít <i>the colour</i> ở vế trước."}, {"id": "R10", "unit": "Unit 4", "type": "Sentence Rewriting", "prompt": "What is your favourite kind of music?<br>→ What kind of music _________________________________?", "options": ["A. do you like best", "B. are you like best", "C. do you prefer than", "D. you like most"], "answer": 0, "explanation": "<b>Đáp án đúng: A. do you like best</b><br>• <b>Cấu trúc biến đổi:</b> <code>What is your favourite + N?</code> = <code>What + N + do you like best?</code>"}, {"id": "R11", "unit": "Unit 5", "type": "Sentence Rewriting", "prompt": "What is the price of a bowl of beef noodle soup?<br>→ How much _________________________________?", "options": ["A. does a bowl of beef noodle soup cost", "B. is a bowl of beef noodle soup cost", "C. do a bowl of beef noodle soup cost", "D. a bowl of beef noodle soup costs"], "answer": 0, "explanation": "<b>Đáp án đúng: A. does a bowl of beef noodle soup cost</b><br>• <b>Cấu trúc hỏi giá tiền (Unit 5):</b> <code>What is the price of + N?</code> = <code>How much does/do + S + cost?</code>"}, {"id": "R12", "unit": "Unit 5", "type": "Sentence Rewriting", "prompt": "How much are two kilos of oranges?<br>→ How much do _________________________________?", "options": ["A. two kilos of oranges costs", "B. two kilos of oranges cost", "C. two kilos of oranges are", "D. cost two kilos of oranges"], "answer": 1, "explanation": "<b>Đáp án đúng: B. two kilos of oranges cost</b><br>• <b>Cấu trúc hỏi giá:</b> Sau trợ động từ <i>do</i>, động từ chính <code>cost</code> giữ nguyên mẫu."}, {"id": "R13", "unit": "Unit 5", "type": "Sentence Rewriting", "prompt": "There is no milk left in the bottle.<br>→ There isn't _________________________________.", "options": ["A. some milk left in the bottle", "B. any milk left in the bottle", "C. many milk left in the bottle", "D. a few milk left in the bottle"], "answer": 1, "explanation": "<b>Đáp án đúng: B. any milk left in the bottle</b><br>• <b>Cấu trúc biến đổi:</b> <code>There is no + N</code> = <code>There isn't any + N</code>."}, {"id": "R14", "unit": "Unit 5", "type": "Sentence Rewriting", "prompt": "We have only a few eggs in the fridge.<br>→ We don't have _________________________________.", "options": ["A. much eggs in the fridge", "B. many eggs in the fridge", "C. some eggs in the fridge", "D. a little eggs in the fridge"], "answer": 1, "explanation": "<b>Đáp án đúng: B. many eggs in the fridge</b><br>• <b>Cấu trúc biến đổi:</b> <code>only a few + N(số nhiều)</code> = <code>not many + N(số nhiều)</code>."}, {"id": "R15", "unit": "Unit 5", "type": "Sentence Rewriting", "prompt": "My mother likes Pho Bo best.<br>→ Pho Bo is _________________________________.", "options": ["A. my mother's favourite dish", "B. my mother favourite dish", "C. the favourite dish to my mother", "D. my mother's best like dish"], "answer": 0, "explanation": "<b>Đáp án đúng: A. my mother's favourite dish</b><br>• <b>Cấu trúc biến đổi:</b> <code>S + like + X + best</code> = <code>X is + S's + favourite dish</code>."}, {"id": "R16", "unit": "Unit 5", "type": "Sentence Rewriting", "prompt": "There are six cans of lemonade in the fridge.<br>→ The fridge _________________________________.", "options": ["A. have six cans of lemonade", "B. has six cans of lemonade", "C. is having six cans of lemonade", "D. has got any cans of lemonade"], "answer": 1, "explanation": "<b>Đáp án đúng: B. has six cans of lemonade</b><br>• <b>Cấu trúc biến đổi:</b> <code>There is/are + N + in + Place</code> = <code>Place + has/have + N</code>."}, {"id": "R17", "unit": "Unit 5", "type": "Sentence Rewriting", "prompt": "Let's make some pancakes for breakfast!<br>→ How about _________________________________?", "options": ["A. make some pancakes for breakfast", "B. making some pancakes for breakfast", "C. to make some pancakes for breakfast", "D. we making some pancakes for breakfast"], "answer": 1, "explanation": "<b>Đáp án đúng: B. making some pancakes for breakfast</b><br>• <b>Cấu trúc đề nghị:</b> <code>Let's + V-inf</code> = <code>How about + V-ing?</code>"}, {"id": "R18", "unit": "Unit 5", "type": "Sentence Rewriting", "prompt": "She spent two hours preparing the ingredients for the party.<br>→ It took _________________________________.", "options": ["A. her two hours preparing the ingredients for the party", "B. her two hours to prepare the ingredients for the party", "C. she two hours to prepare the ingredients for the party", "D. two hours for she to prepare the ingredients for the party"], "answer": 1, "explanation": "<b>Đáp án đúng: B. her two hours to prepare the ingredients for the party</b><br>• <b>Cấu trúc biến đổi:</b> <code>S + spent + thời gian + V-ing</code> = <code>It took + O + thời gian + to V-inf</code>."}, {"id": "R19", "unit": "Unit 5", "type": "Sentence Rewriting", "prompt": "There is only a little sugar in the jar.<br>→ There isn't _________________________________.", "options": ["A. many sugar in the jar", "B. much sugar in the jar", "C. some sugar in the jar", "D. a few sugar in the jar"], "answer": 1, "explanation": "<b>Đáp án đúng: B. much sugar in the jar</b><br>• <b>Cấu trúc biến đổi:</b> <code>only a little + N(không đếm được)</code> = <code>not much + N(không đếm được)</code>."}, {"id": "R20", "unit": "Unit 5", "type": "Sentence Rewriting", "prompt": "How much does a carton of apple juice cost?<br>→ What is _________________________________?", "options": ["A. the price of a carton of apple juice", "B. the cost for a carton of apple juice", "C. a carton of apple juice price", "D. how much a carton of apple juice"], "answer": 0, "explanation": "<b>Đáp án đúng: A. the price of a carton of apple juice</b><br>• <b>Cấu trúc hỏi giá tiền:</b> <code>How much does + S + cost?</code> = <code>What is the price of + S?</code>"}];
+  const VOCAB_REF = [{"word": "composer", "ipa": "/kəmˈpəʊzə(r)/", "pos": "n", "meaning": "nhà soạn nhạc", "family": "compose (v), composition (n)", "unit": "Unit 4"}, {"word": "originate", "ipa": "/əˈrɪdʒɪneɪt/", "pos": "v", "meaning": "bắt nguồn, xuất phát", "family": "origin (n), original (adj), originally (adv)", "unit": "Unit 4"}, {"word": "perform", "ipa": "/pəˈfɔːm/", "pos": "v", "meaning": "biểu diễn, trình diễn", "family": "performance (n), performer (n)", "unit": "Unit 4"}, {"word": "exhibition", "ipa": "/ˌeksɪˈbɪʃn/", "pos": "n", "meaning": "cuộc triển lãm", "family": "exhibit (v, n), exhibitor (n)", "unit": "Unit 4"}, {"word": "portrait", "ipa": "/ˈpɔːtrət/", "pos": "n", "meaning": "tranh / ảnh chân dung", "family": "portraiture (n)", "unit": "Unit 4"}, {"word": "water puppetry", "ipa": "/ˈwɔːtə pʌpɪtri/", "pos": "n", "meaning": "nghệ thuật múa rối nước", "family": "puppet (n), puppeteer (n)", "unit": "Unit 4"}, {"word": "musical instrument", "ipa": "/ˈmjuːzɪkl ˈɪnstrəmənt/", "pos": "n", "meaning": "nhạc cụ", "family": "music (n), musician (n), musical (adj)", "unit": "Unit 4"}, {"word": "national anthem", "ipa": "/ˈnæʃnəl ˈænθəm/", "pos": "n", "meaning": "quốc ca", "family": "nation (n), national (adj)", "unit": "Unit 4"}, {"word": "art gallery", "ipa": "/ɑːt ˈɡæləri/", "pos": "n", "meaning": "phòng trưng bày nghệ thuật", "family": "art (n), artist (n), artistic (adj)", "unit": "Unit 4"}, {"word": "sculpture", "ipa": "/ˈskʌlptʃə(r)/", "pos": "n", "meaning": "tác phẩm điêu khắc", "family": "sculpt (v), sculptor (n)", "unit": "Unit 4"}, {"word": "ingredient", "ipa": "/ɪnˈɡriːdiənt/", "pos": "n", "meaning": "nguyên liệu, thành phần", "family": "ingredients (pl. n)", "unit": "Unit 5"}, {"word": "recipe", "ipa": "/ˈresəpi/", "pos": "n", "meaning": "công thức nấu ăn", "family": "recipes (pl. n)", "unit": "Unit 5"}, {"word": "omelette", "ipa": "/ˈɒmlət/", "pos": "n", "meaning": "trứng tráng", "family": "omelettes (pl. n)", "unit": "Unit 5"}, {"word": "turmeric", "ipa": "/ˈtɜːmərɪk/", "pos": "n", "meaning": "củ nghệ, bột nghệ", "family": "uncountable noun", "unit": "Unit 5"}, {"word": "broth", "ipa": "/brɒθ/", "pos": "n", "meaning": "nước dùng (phở, bún)", "family": "uncountable noun", "unit": "Unit 5"}, {"word": "stew", "ipa": "/stjuː/", "pos": "v / n", "meaning": "hầm, ninh / món hầm", "family": "stewed (adj), stewing (n)", "unit": "Unit 5"}, {"word": "simmer", "ipa": "/ˈsɪmə(r)/", "pos": "v", "meaning": "ninh nhỏ lửa, đun liu riu", "family": "simmering (adj)", "unit": "Unit 5"}, {"word": "beat", "ipa": "/biːt/", "pos": "v", "meaning": "đánh (trứng, kem)", "family": "beat - beat - beaten", "unit": "Unit 5"}, {"word": "pour", "ipa": "/pɔː(r)/", "pos": "v", "meaning": "rót, đổ", "family": "pour into (phr.v)", "unit": "Unit 5"}, {"word": "fragrant", "ipa": "/ˈfreɪɡrənt/", "pos": "adj", "meaning": "thơm ngát, thơm phức", "family": "fragrance (n), fragrantly (adv)", "unit": "Unit 5"}, {"word": "boneless", "ipa": "/ˈbəʊnləs/", "pos": "adj", "meaning": "không xương, đã rút xương", "family": "bone (n), bony (adj)", "unit": "Unit 5"}, {"word": "a pinch of", "ipa": "/ə pɪntʃ əv/", "pos": "phr", "meaning": "một nhúm (muối, tiêu)", "family": "a loaf of, a carton of, a bottle of", "unit": "Unit 5"}];
+
+  const STORAGE_KEY = "gs7_hk1_u4_u5_v2";
+  let userAnswers = {};
+  let activeTab = "all";
+  let unitFilter = "ALL";
+  let statusFilter = "ALL";
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) userAnswers = JSON.parse(saved);
+  } catch (e) {
+    userAnswers = {};
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
+    } catch (e) {}
+  }
+
+  function speakText(text) {
+    if (!("speechSynthesis" in window)) {
+      alert("Trình duyệt của bạn không hỗ trợ phát âm tự động.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-GB";
+    utter.rate = 0.92;
+    const voices = window.speechSynthesis.getVoices();
+    const ukVoice = voices.find(v => v.lang.includes("en-GB")) || voices.find(v => v.lang.includes("en"));
+    if (ukVoice) utter.voice = ukVoice;
+    window.speechSynthesis.speak(utter);
+  }
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  function updateStats() {
+    let correct = 0;
+    let wrong = 0;
+    QUESTIONS.forEach(q => {
+      if (userAnswers[q.id] !== undefined) {
+        if (userAnswers[q.id] === q.answer) correct++;
+        else wrong++;
+      }
+    });
+    const answered = correct + wrong;
+    document.getElementById("score-correct").textContent = correct;
+    document.getElementById("score-wrong").textContent = wrong;
+    document.getElementById("score-total").textContent = `${answered} / ${QUESTIONS.length}`;
+    const pct = Math.round((answered / QUESTIONS.length) * 100);
+    document.getElementById("progress-fill").style.width = pct + "%";
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === tab);
+    });
+    const toolbar = document.getElementById("filter-toolbar");
+    toolbar.style.display = tab === "reference" ? "none" : "flex";
+    renderContent();
+  }
+
+  function setUnitFilter(unit) {
+    unitFilter = unit;
+    document.querySelectorAll('[data-unit]').forEach(c => {
+      c.classList.toggle("active", c.dataset.unit === unit);
+    });
+    renderContent();
+  }
+
+  function setStatusFilter(st) {
+    statusFilter = st;
+    document.querySelectorAll('[data-status]').forEach(c => {
+      c.classList.toggle("active", c.dataset.status === st);
+    });
+    renderContent();
+  }
+
+  function selectOption(qId, optIdx) {
+    if (userAnswers[qId] !== undefined) return;
+    userAnswers[qId] = optIdx;
+    saveState();
+    updateStats();
+    renderContent();
+  }
+
+  function resetProgress() {
+    if (!confirm("Bạn có chắc muốn xóa toàn bộ kết quả đã làm để luyện lại từ đầu không?")) return;
+    userAnswers = {};
+    saveState();
+    updateStats();
+    renderContent();
+  }
+
+  function filterQuestions() {
+    const keyword = (document.getElementById("search-box")?.value || "").trim().toLowerCase();
+    return QUESTIONS.filter(q => {
+      if (activeTab === "phonetics" && q.type !== "Pronunciation" && q.type !== "Stress") return false;
+      if (activeTab === "mcq" && q.type !== "Vocabulary & Grammar") return false;
+      if (activeTab === "communication" && q.type !== "Communication") return false;
+      if (activeTab === "signs" && q.type !== "Signs & Notices") return false;
+      if (activeTab === "wordform" && q.type !== "Word Form") return false;
+      if (activeTab === "rewrite" && q.type !== "Sentence Rewriting") return false;
+
+      if (unitFilter !== "ALL" && q.unit !== unitFilter) return false;
+
+      const ans = userAnswers[q.id];
+      if (statusFilter === "UNANSWERED" && ans !== undefined) return false;
+      if (statusFilter === "WRONG" && (ans === undefined || ans === q.answer)) return false;
+
+      if (keyword) {
+        const plainPrompt = q.prompt.replace(/<[^>]*>/g, "").toLowerCase();
+        const plainSign = (q.signHtml || "").replace(/<[^>]*>/g, "").toLowerCase();
+        const plainOpts = q.options.join(" ").replace(/<[^>]*>/g, "").toLowerCase();
+        if (!plainPrompt.includes(keyword) && !plainSign.includes(keyword) && !plainOpts.includes(keyword) && !q.id.toLowerCase().includes(keyword)) {
+          return false;
+        }
+      }
+      return true;
+    });
+  }
+
+  function renderReferenceView() {
+    const rows = VOCAB_REF.map(item => `
+      <tr>
+        <td><strong>${item.word}</strong> <span style="color:#64748b;font-size:0.82rem;">(${item.unit})</span></td>
+        <td>
+          <code>${item.ipa}</code>
+          <button class="audio-btn" onclick="speakText('${item.word.replace(/'/g, "\'")}')">🔊 Nghe</button>
+        </td>
+        <td><em>${item.pos}</em></td>
+        <td>${item.meaning}</td>
+        <td>${item.family}</td>
+      </tr>
+    `).join("");
+
+    return `
+      <div class="ref-section">
+        <h2>📌 Tóm tắt Ngữ pháp &amp; Giao tiếp Trọng tâm (Unit 4 &amp; Unit 5)</h2>
+        <div class="grammar-grid">
+          <div class="grammar-card">
+            <h3>1. Comparisons (So sánh — Unit 4)</h3>
+            <ul>
+              <li><strong>So sánh bằng:</strong> <code>S + be + as + adj + as + N/pronoun</code></li>
+              <li><strong>So sánh không bằng:</strong> <code>S + be + not as/so + adj + as + N/pronoun</code></li>
+              <li><strong>Giống nhau:</strong> <code>the same + (Noun) + as</code> / <code>like + N</code> / <code>similar to</code></li>
+              <li><strong>Khác nhau:</strong> <code>different from + N/pronoun</code></li>
+              <li><strong>Đồng tình cuối câu:</strong> Khẳng định dùng <code>too</code>; phủ định dùng <code>either</code>.</li>
+            </ul>
+          </div>
+          <div class="grammar-card">
+            <h3>2. Quantifiers &amp; Prices (Lượng từ &amp; Hỏi giá — Unit 5)</h3>
+            <ul>
+              <li><strong>some:</strong> câu khẳng định &amp; lời mời (<em>Would you like some...?</em>).</li>
+              <li><strong>any:</strong> câu phủ định &amp; câu hỏi thông thường.</li>
+              <li><strong>How many + N(số nhiều)</strong> vs. <strong>How much + N(không đếm được)</strong>.</li>
+              <li><strong>a few + N(số nhiều)</strong> vs. <strong>a little + N(không đếm được)</strong>.</li>
+              <li><strong>Hỏi giá tiền:</strong> <code>How much is/are + S?</code> = <code>How much does/do + S + cost?</code> = <code>What is the price of + S?</code></li>
+            </ul>
+          </div>
+          <div class="grammar-card">
+            <h3>3. Everyday English (Mẫu câu đàm thoại Unit 4 &amp; 5)</h3>
+            <ul>
+              <li><strong>Hỏi sở thích (U4):</strong> <em>Which do you prefer, A or B? → I prefer...</em></li>
+              <li><strong>Lời mời (U4):</strong> <em>Would you like to...? → I'd love to. / I'd love to, but I can't.</em></li>
+              <li><strong>Gọi món (U5):</strong> <em>What would you like to eat/drink? → I'd like...</em></li>
+              <li><strong>Mời thêm đồ ăn (U5):</strong> <em>Would you like some more...? → Yes, please. / No, thanks. I'm full.</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <h2>🗂️ Bảng Từ vựng &amp; Word Family Trọng tâm (Unit 4 &amp; Unit 5)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Từ vựng</th>
+                <th>Phiên âm &amp; Phát âm</th>
+                <th>Từ loại</th>
+                <th>Nghĩa tiếng Việt</th>
+                <th>Word Family / Cụm từ liên quan</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderContent() {
+    const view = document.getElementById("main-view");
+    if (activeTab === "reference") {
+      view.innerHTML = renderReferenceView();
+      return;
+    }
+
+    const list = filterQuestions();
+    if (list.length === 0) {
+      view.innerHTML = `<div class="empty-state">Không tìm thấy câu hỏi phù hợp với bộ lọc hiện tại. Hãy thử chọn "Tất cả" hoặc xóa từ khóa tìm kiếm nhé!</div>`;
+      return;
+    }
+
+    const cardsHtml = list.map((q, idx) => {
+      const chosen = userAnswers[q.id];
+      const isAnswered = chosen !== undefined;
+      const isCorrect = isAnswered && chosen === q.answer;
+      let cardClass = "q-card";
+      let statusHtml = "";
+
+      if (isAnswered) {
+        cardClass += isCorrect ? " answered-correct" : " answered-wrong";
+        statusHtml = isCorrect
+          ? `<span class="q-status-tag" style="color:var(--success)">✅ Chính xác</span>`
+          : `<span class="q-status-tag" style="color:var(--danger)">❌ Chưa đúng</span>`;
+      }
+
+      const unitBadgeClass = q.unit === "Unit 5" ? "q-unit u5" : "q-unit";
+
+      const optsHtml = q.options.map((opt, optIdx) => {
+        let optClass = "opt-btn";
+        let icon = "";
+        if (isAnswered) {
+          if (optIdx === q.answer) {
+            optClass += " correct";
+            icon = "<span>✔</span>";
+          } else if (optIdx === chosen) {
+            optClass += " wrong";
+            icon = "<span>✘</span>";
+          }
+        }
+        return `
+          <button class="${optClass}" ${isAnswered ? "disabled" : ""} onclick="selectOption('${q.id}', ${optIdx})">
+            <span>${opt}</span>
+            ${icon}
+          </button>
+        `;
+      }).join("");
+
+      const expHtml = isAnswered
+        ? `<div class="explanation-box ${isCorrect ? "is-correct" : "is-wrong"}">${q.explanation}</div>`
+        : "";
+
+      const signBlock = q.signHtml || "";
+
+      return `
+        <div class="${cardClass}" id="card-${q.id}">
+          <div class="q-meta">
+            <div class="q-tags">
+              <span class="q-num">Câu ${idx + 1} (${q.id})</span>
+              <span class="${unitBadgeClass}">${q.unit} • ${q.type}</span>
+            </div>
+            ${statusHtml}
+          </div>
+          ${signBlock}
+          <div class="q-prompt">${q.prompt}</div>
+          <div class="options-grid">${optsHtml}</div>
+          ${expHtml}
+        </div>
+      `;
+    }).join("");
+
+    view.innerHTML = `<div class="question-list">${cardsHtml}</div>`;
+  }
+
+  updateStats();
+  renderContent();
+</script>
+</body>
+</html>
